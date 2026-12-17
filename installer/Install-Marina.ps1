@@ -44,13 +44,13 @@ function File-Hash($path) {
 }
 
 # Swap the file entry so a hard link to an older DLL is never modified in place.
-function Copy-Safe($from, $to) {
+function Copy-Safe($from, $to, [switch]$AddOnly) {
     $parent = [IO.Path]::GetDirectoryName($to)
     [IO.Directory]::CreateDirectory($parent) | Out-Null
     $temp = Join-Path $parent ('.marina-' + [guid]::NewGuid().ToString('N') + '.tmp')
     try {
         [IO.File]::Copy($from, $temp, $false)
-        if ([IO.File]::Exists($to)) { [IO.File]::Replace($temp, $to, [NullString]::Value) }
+        if (!$AddOnly -and [IO.File]::Exists($to)) { [IO.File]::Replace($temp, $to, [NullString]::Value) }
         else { [IO.File]::Move($temp, $to) }
     } finally {
         if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) }
@@ -140,6 +140,19 @@ try {
     $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'payload.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $plan = @()
     $seen = @{}
+    $existingHook = $null
+    if (!$Undo) {
+        foreach ($path in @('mods/ViceHook.dll', 'ViceHook.dll')) {
+            $hook = Safe-Path $Runner $path
+            if (![IO.File]::Exists($hook)) { continue }
+            $existingHook = $hook
+            $version = $null
+            try { $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($hook).FileVersion }
+            catch { Write-Verbose 'Could not read ViceHook file version metadata.' }
+            if ($version) { Write-Host "Keeping existing ViceHook.dll at $path (file version $version)." }
+            else { Write-Host "Keeping existing ViceHook.dll at $path. Could not identify its version." }
+        }
+    }
     foreach ($entry in $manifest.files) {
         if ($seen.ContainsKey($entry.path) -or $entry.sha256 -notmatch '^[a-f0-9]{64}$') {
             throw 'Invalid or duplicate file in package manifest.'
@@ -151,7 +164,14 @@ try {
         }
         $target = Safe-Path $Runner $entry.path
         if ([IO.Directory]::Exists($target)) { throw "Expected a file at $target" }
+        if (!$Undo -and $existingHook -and ($entry.path -eq 'mods/ViceHook.dll' -or
+            $entry.path.StartsWith('licenses/ViceHook-0.14.0/', [StringComparison]::OrdinalIgnoreCase))) { continue }
         [string]$before = if ([IO.File]::Exists($target)) { File-Hash $target }
+        if (!$Undo -and $before -and $before -ne $entry.sha256 -and
+            $entry.path -in @('vise.ini', 'vise-vfs.ini')) {
+            Write-Host "Keeping existing settings in $($entry.path)."
+            continue
+        }
         if (!$Undo -and $before -ne $entry.sha256) {
             $plan += [pscustomobject]@{ path=$entry.path; source=$source; target=$target; before=$before; installed=$entry.sha256 }
         }
@@ -169,16 +189,25 @@ try {
         exit 0
     }
     if (!$plan.Count) { Write-Host 'Marina and its dependencies are already installed.'; exit 0 }
+    $loaderConflict = $false
     foreach ($item in $plan) {
         $action = if ($item.before) { 'BACK UP AND REPLACE' } else { 'ADD' }
         Write-Host "  $action  $($item.path)"
-        if ($item.before -and $item.path -eq 'mods/ViceHook.dll') {
-            $previousVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($item.target).FileVersion
-            if (!$previousVersion) { $previousVersion = 'unknown' }
-            Write-Warning "ViceHook $previousVersion will be replaced with 0.3.2. This may downgrade ViceHook and affect other installed mods."
+        if ($item.before -and $item.path -eq 'xinput1_4.dll') {
+            $loaderConflict = $true
+            $loader = switch ($item.before) {
+                '3687ed47e6dbdac9430f1bbfda43fbc97ef4bc2eb1fdde5dfd39b360007a4ea6' { 'the official ViceHook 0.13.0 standalone loader' }
+                '01b9eb29a6d9823165794c9eecd103701356ba28db911a54ce32e5ab664ebbda' { 'the official ViceHook 0.14.0 standalone loader' }
+                default { 'a different loader that may be a custom ViceHook or VISE build' }
+            }
+            Write-Warning "VISE needs its own root xinput1_4.dll. The existing file is $loader. Replacing it changes which loader starts with Vodka. Undo can restore the original."
         }
     }
     if ($Check) { Write-Host "Check passed. $($plan.Count) files would be installed. No files changed."; exit 0 }
+    if ($loaderConflict -and (Read-Host 'Replace the existing xinput1_4.dll with the VISE loader? Type YES to continue') -ine 'YES') {
+        Write-Host 'Installation cancelled. No files changed.'
+        exit 0
+    }
     if (!(Approve 'Install the changes shown above?')) { Write-Host 'Installation cancelled. No files changed.'; exit 0 }
 
     [IO.Directory]::CreateDirectory($backupBase) | Out-Null
@@ -198,7 +227,10 @@ try {
         foreach ($item in $plan) {
             [string]$current = if ([IO.File]::Exists($item.target)) { File-Hash $item.target }
             if ($current -ne $item.before) { throw "Runner file changed during installation: $($item.path)" }
-            Copy-Safe $item.source $item.target
+            if ($item.path -eq 'mods/ViceHook.dll' -and [IO.File]::Exists((Safe-Path $Runner 'ViceHook.dll'))) {
+                throw 'A ViceHook.dll appeared in the runner root during installation.'
+            }
+            Copy-Safe $item.source $item.target -AddOnly:(!$item.before)
             $applied.Add($item)
             if ((File-Hash $item.target) -ne $item.installed) { throw "Installed file failed verification: $($item.path)" }
         }
@@ -213,7 +245,7 @@ try {
         }
         throw "Install failed: $($_.Exception.Message). Backup files: $backup"
     }
-    Write-Host 'Marina, NMVI, ViceHook 0.3.2 and VISE 0.6.0 are installed. Launch Vodka normally.'
+    Write-Host 'Marina, NMVI and VISE 0.6.0 are installed. Launch Vodka normally.'
     Write-Host "Backup and install record: $backup"
 } catch {
     Write-Host "Installation stopped: $($_.Exception.Message)" -ForegroundColor Red

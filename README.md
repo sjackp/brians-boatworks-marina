@@ -1,19 +1,21 @@
 # Brian's Boatworks & Marina
 
-Version 1.0.2 unlocks Brian's Marina as a working marina for your boats.
+Version 1.0.3 unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
 ## Requirements
 
-Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through standard Vodka. Both downloads include VISE 0.6.0, the ViceHook 0.3.2 runtime, and NMVI drop-in for build 1794606036.
+Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through standard Vodka. Requires ViceHook 0.3.2 or newer. Both downloads include VISE 0.6.0, NMVI build patch 1794606036.1 and an optional official ViceHook 0.14.0 runtime.
+
+On ViceHook 0.14.0 with Xbox build 1794606036, a live run verified startup, the Marina shop and phone app, keyboard navigation, and recalling and storing a boat. Live checks remain open for ViceHook 0.3.2 and 0.13.0, buying and selling, and a second launch.
 
 ## Install with the guided installer
 
 1. Close the game and Vodka.
-2. Download the **installer ZIP** from the [1.0.2 release](https://github.com/sjackp/brians-boatworks-marina/releases/tag/v1.0.2) and extract the whole ZIP to a folder.
+2. Download the **installer ZIP** from the [1.0.3 release](https://github.com/sjackp/brians-boatworks-marina/releases/tag/v1.0.3) and extract the whole ZIP to a folder.
 3. Open `Install-Marina.cmd` and select the standard Vodka folder containing `vodka.exe`.
-4. Review the files marked **ADD** or **BACK UP AND REPLACE**, then type **YES** if you want to proceed. Switching to ViceHook 0.3.2 may affect other mods that need a newer version.
+4. Review the files marked **ADD** or **BACK UP AND REPLACE**, then type **YES** if you want to proceed. The installer keeps any existing ViceHook DLL, including self-compiled or unidentified builds. If the runner root has a different xinput1_4.dll, the installer explains the loader conflict and asks separately before replacing it.
 5. Launch Vodka normally. To undo the install, close Vodka and run `Undo-Marina.cmd` from the same extracted folder. Undo restores verified originals from `Marina-Backups` and removes files the installer added. It stops if a file has changed since installation.
 
 The two `.cmd` files start the bundled PowerShell script for install or undo. The installer uses local files from the ZIP and runs under your current Windows account. You can inspect the [command launcher](https://github.com/sjackp/brians-boatworks-marina/blob/main/installer/Install-Marina.cmd) and [PowerShell source](https://github.com/sjackp/brians-boatworks-marina/blob/main/installer/Install-Marina.ps1) before running them, or follow the copy-only steps below.
@@ -22,26 +24,16 @@ Use a separate standard Vodka installation if you normally use AmericasLauncher.
 
 ## Manual install without running any scripts
 
-1. Close Vodka and the game. Download the **installer ZIP** from the [1.0.2 release](https://github.com/sjackp/brians-boatworks-marina/releases/tag/v1.0.2) and extract the whole ZIP to a separate folder.
-2. In File Explorer, open the standard Vodka folder that contains `vodka.exe`. Keep a backup copy of that folder in a separate location before proceeding. A different ViceHook version or a customized VISE setup may affect other mods. Use a separate standard Vodka installation if you need to preserve that setup.
-3. In the extracted ZIP, open **`payload`**. Select **everything inside** that folder and copy it. Paste into the folder containing `vodka.exe`. Merge folders and replace matching files only after your backup is complete. The payload already contains VISE, ViceHook 0.3.2, NMVI, and Marina in their intended layout.
-4. Check that `vise_core.dll` and `xinput1_4.dll` are next to `vodka.exe`, and that `ViceHook.dll`, `NMVI.asi`, and `brianmarina.asi` are inside its `mods` folder. Launch Vodka normally.
+Use `Brians-Boatworks-and-Marina-v1.0.3.zip`. Close Vodka and the game, extract the ZIP to a separate folder, and locate the runner folder containing `vodka.exe`.
 
-For a manual rollback, close Vodka and switch back to the backed-up runner folder. Keep the modified folder separately while you check that the backup launches. The guided undo uses records created by the guided installer.
+1. If VISE 0.6.0 is missing, copy the contents of `dependencies/VISE-0.6.0` into the runner. Keep any existing `vise.ini`. If the runner already has a different `xinput1_4.dll`, it may be the ViceHook standalone loader. VISE needs its own DLL of that name. Back up the existing DLL and replace it only if you choose to switch to VISE. Use a separate runner if you need to keep the current loader active.
+2. Keep your existing ViceHook DLL. Only if there is no ViceHook DLL in the runner, copy `optional/ViceHook-0.14.0/ViceHook.dll` into `mods`. The license and notice travel with the optional runtime. Use VISE's root loader.
+3. Copy `mods`, `plugins`, `scripts`, `NativeUIVI-probe`, `licenses` and `vise-vfs.ini` into the runner. Back up matching files before replacing them. Keep your settings if you customized `vise-vfs.ini` and check that its streaming paths match this release.
+4. Launch Vodka normally. For a manual rollback, restore the files you backed up and remove the files you added.
 
-## Original dependency ZIP
+## Recover from a ViceHook downgrade
 
-Use `Brians-Boatworks-and-Marina-v1.0.2.zip` for this method.
-
-Close the game and back up your game saves and marina fleet files. Copy the packages into the Vodka folder containing `vodka.exe` in this order.
-
-1. Extract `dependencies/VISE-Runner-Bundle-0.6.0-windows-x64.zip` and follow its installation instructions for Vodka.
-2. Copy `dependencies/ViceHook-0.3.2/ViceHook.dll` into Vodka's `mods` folder. Back up any current ViceHook DLL first. If other mods require a different ViceHook version, use a separate compatible Vodka installation for Marina.
-3. Copy the ZIP's `mods`, `plugins`, `scripts`, `NativeUIVI-probe` and `vise-vfs.ini` into the same Vodka folder.
-
-Let the ZIP replace `plugins/vise-vfs.asi` and `vise-vfs.ini`. Back up those files first if you customized them. Launch normally.
-
-**Upgrading from the old installer?** Run the original Marina uninstaller first, then the original NMVI uninstaller. After copying the ZIP, check that `brianmarina.asi` is the only Marina plugin in Vodka's `mods` folder. Keep your fleet files to carry over your boats and customization.
+If the Marina 1.0.2 installer downgraded ViceHook, install Marina 1.0.3 first, then reinstall your preferred ViceHook version using its runtime-only instructions for VISE. Marina 1.0.3 keeps an existing 0.3.2 DLL, so it will not upgrade it by itself.
 
 ## What happens at launch
 

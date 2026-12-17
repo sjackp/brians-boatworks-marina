@@ -63,13 +63,29 @@ unsigned xbox() {
     }
     return out;
 }
+// ViceHook 0.6.0 and newer keep the pads the layer already read. Calling SDL from the script
+// thread takes SDL's joystick lock and can stall the frame, so only older runtimes poll directly.
+unsigned pads() {
+    struct Pad {WORD buttons; BYTE triggers[2]; SHORT sticks[4];};
+    static_assert(sizeof(Pad)==12);
+    static const auto hook=GetModuleHandleW(L"ViceHook.dll");
+    static const auto get=hook?reinterpret_cast<BOOL(*)(Pad*)>(GetProcAddress(hook,"getPadState")):nullptr;
+    if(!get) return sdl()|xbox();
+    Pad pad{};
+    if(!get(&pad)) return 0;
+    constexpr struct {WORD bit; unsigned out;} map[]={{4,left},{8,right},{256,previous},{512,following},
+        {1,up},{2,down},{4096,accept},{8192,back}};
+    unsigned out=0;
+    for(const auto& m:map) if(pad.buttons&m.bit) out|=m.out;
+    return out;
+}
 unsigned sample() {
     auto pressed=[](Hash a,Hash b){
         for(int i:{0,2}) if(PAD::IS_CONTROL_PRESSED(i,a) || PAD::IS_CONTROL_PRESSED(i,b)) return true;
         return false;
     };
     auto key=[](int vk){return (GetAsyncKeyState(vk)&0x8000)!=0;};
-    unsigned out=dual::sample()|sdl()|xbox();
+    unsigned out=dual::sample()|pads();
     if(pressed(0xa65ebab4,0x3178e7fd) || key(VK_LEFT)) out|=left;
     if(pressed(0xdeb34313,0x6879971c) || key(VK_RIGHT)) out|=right;
 

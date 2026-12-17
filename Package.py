@@ -7,7 +7,9 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
-archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.2.zip"
+archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.3.zip"
+optional_runtime = "optional/ViceHook-0.14.0"
+runtime_dll_sha256 = "db1dd0e7248a0ffa6cf22029a7b07bd73363ca6309f4d92b6ab5569efecaf8bc"
 files = {
     "Brians-Boatworks-README.md": root / "README.md",
     "mods/brianmarina.asi": root / "build/brianmarina.asi",
@@ -40,19 +42,15 @@ def write_zip(target, payload):
     print(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}")
 
 
-def installer_payload(payload, vise):
+def installer_payload(payload, vise_files):
     install = {name: data for name, data in payload.items() if name.startswith((
         "mods/", "plugins/", "scripts/", "NativeUIVI-probe/", "licenses/"))
         or name == "vise-vfs.ini"}
-    install["mods/ViceHook.dll"] = payload["dependencies/ViceHook-0.3.2/ViceHook.dll"]
+    install["mods/ViceHook.dll"] = payload[f"{optional_runtime}/ViceHook.dll"]
     for name, data in payload.items():
-        if name.startswith("dependencies/ViceHook-0.3.2/") and not name.endswith(".dll"):
-            install["licenses/ViceHook-0.3.2/" + name.rsplit("/", 1)[1]] = data
-    with ZipFile(BytesIO(vise)) as runner:
-        prefix = "VISE-Runner-Bundle-0.6.0-windows-x64/"
-        for name in ("xinput1_4.dll", "vise_core.dll", "vise.ini", "profiles/1.0.2.1.json",
-                     "profiles/natives.1.0.2.1.json", "licenses/VISE.txt"):
-            install[name] = runner.read(prefix + name)
+        if name.startswith(f"{optional_runtime}/") and not name.endswith(".dll"):
+            install["licenses/ViceHook-0.14.0/" + name.rsplit("/", 1)[1]] = data
+    install.update(vise_files)
     manifest = {"files": [
         {"path": name, "sha256": hashlib.sha256(data).hexdigest()}
         for name, data in sorted(install.items())
@@ -68,25 +66,33 @@ if __name__ == "__main__":
     install_only = "--installer" in sys.argv[1:]
     args = [arg for arg in sys.argv[1:] if arg != "--installer"]
     if len(args) != 4:
-        raise SystemExit("Usage: python Package.py <NMVI drop-in ZIP> <VISE 0.6.0 ZIP> <ViceHook 0.3.2 ZIP> <MinHook LICENSE.txt> [--installer]")
-    nmvi = pinned(args[0], "789e24c6eac847f65a31224150f927dc900b1e7f2f8b2889fc194780192085a4")
+        raise SystemExit("Usage: python Package.py <NMVI drop-in ZIP> <VISE 0.6.0 ZIP> <ViceHook 0.14.0 ZIP> <MinHook LICENSE.txt> [--installer]")
+    nmvi = pinned(args[0], "5aff203771e18c0fff962382b1434dd37350e06224c0da7fab84ec5d33d39405")
     vise = pinned(args[1], "b4ca6e45c62f8eab523cbfc78bdc386831e7e908ee271f745964c14f002515ae")
-    vicehook = pinned(args[2], "b8afc0b6759130c00207a39602c1535b7ff3e21768f4b8afcac63ad3743ffaea")
+    vicehook = pinned(args[2], "c49565a51da332bc838ce322700faa8c8259f4898b311d6ed2ce27e52a61a6f4")
     payload = {name: path.read_bytes() for name, path in files.items()}
     with ZipFile(BytesIO(nmvi)) as dependency:
         for entry in dependency.infolist():
             if entry.filename in payload:
                 raise SystemExit(f"Duplicate package path: {entry.filename}")
             payload[entry.filename] = dependency.read(entry)
-    payload["dependencies/VISE-Runner-Bundle-0.6.0-windows-x64.zip"] = vise
-    runtime = "dependencies/ViceHook-0.3.2"
+    with ZipFile(BytesIO(vise)) as runner:
+        prefix = "VISE-Runner-Bundle-0.6.0-windows-x64/"
+        vise_files = {
+            name: runner.read(prefix + name)
+            for name in ("xinput1_4.dll", "vise_core.dll", "vise.ini", "profiles/1.0.2.1.json",
+                         "profiles/natives.1.0.2.1.json", "licenses/VISE.txt")
+        }
     with ZipFile(BytesIO(vicehook)) as dependency:
         for source, name in (("bin/ViceHook.dll", "ViceHook.dll"),
                              ("LICENSE", "LICENSE.txt"), ("NOTICE.md", "NOTICE.md")):
-            payload[f"{runtime}/{name}"] = dependency.read(source)
-    payload[f"{runtime}/MinHook-LICENSE.txt"] = Path(args[3]).read_bytes()
-    payload[f"{runtime}/NativeDB-LICENSE.txt"] = payload["licenses/NMVI/NativeDB-LICENSE.txt"]
+            payload[f"{optional_runtime}/{name}"] = dependency.read(source)
+    if hashlib.sha256(payload[f"{optional_runtime}/ViceHook.dll"]).hexdigest() != runtime_dll_sha256:
+        raise SystemExit("ViceHook.dll does not match the published 0.14.0 manifest")
+    payload[f"{optional_runtime}/MinHook-LICENSE.txt"] = Path(args[3]).read_bytes()
+    payload[f"{optional_runtime}/NativeDB-LICENSE.txt"] = payload["licenses/NMVI/NativeDB-LICENSE.txt"]
     if install_only:
-        write_zip(archive.with_name(archive.stem + "-installer.zip"), installer_payload(payload, vise))
+        write_zip(archive.with_name(archive.stem + "-installer.zip"), installer_payload(payload, vise_files))
     else:
+        payload.update({f"dependencies/VISE-0.6.0/{name}": data for name, data in vise_files.items()})
         write_zip(archive, payload)

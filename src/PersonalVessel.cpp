@@ -13,7 +13,8 @@
 namespace {
 
 constexpr uint32_t gameBuild = 1794606036;
-constexpr uint32_t hookVersion = 0x000302;
+// Oldest ViceHook accepted. Upstream never removes or changes an export (STABILITY.md), so newer ones pass.
+constexpr uint32_t minHookVersion = 0x000302;
 constexpr uint64_t modelNative = 0x6DEF2C9A2589560Cull;
 constexpr uint64_t boatNative = 0xA48BC4EA86630383ull;
 constexpr uint64_t dimensionsNative = 0x2FAB58182347222Aull;
@@ -2296,10 +2297,19 @@ void syncFleetBindings() {
 }
 
 bool supportVerified() {
-    if (getGameVersion() != gameBuild || getHookVersion() != hookVersion) return false;
+    const uint32_t hook = getHookVersion(), build = getGameVersion();
+    char compatibility[160];
+    std::snprintf(compatibility, sizeof(compatibility),
+                  "Brian's Marina: ViceHook=%u.%u.%u build=%u (needs ViceHook 0.3.2 or newer, build %u).",
+                  hook >> 16, (hook >> 8) & 0xff, hook & 0xff, build, gameBuild);
+    logLine(compatibility);
+    if (build != gameBuild || hook < minHookVersion) return false;
     constexpr std::array<uint8_t, 7> expected = {0x88, 0x0d, 0xd2, 0x26, 0xa6, 0x05, 0xc3};
     std::array<uint8_t, expected.size()> bytes{};
-    if (!readImage(missionSetterRva, bytes.data(), bytes.size()) || bytes != expected) return false;
+    if (!readImage(missionSetterRva, bytes.data(), bytes.size()) || bytes != expected) {
+        logLine("Brian's Marina: mission setter bytes differ from the supported build.");
+        return false;
+    }
     constexpr uint64_t natives[] = {
         modelNative, boatNative, dimensionsNative, 0xAD6886E212DF34E0ull, 0x0430B50DC8065BD9ull, 0xB7CB1BED799F158Eull,
         0xD1F0E9882BD42914ull, entityBoundsNative, 0xBF7F4C4E327D05E8ull, 0xB8555AB50D3C3625ull,
