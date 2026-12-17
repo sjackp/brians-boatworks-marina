@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
-archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.0-drop-in.zip"
+archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.1.zip"
 files = {
     "Brians-Boatworks-README.md": root / "README.md",
     "mods/brianmarina.asi": root / "build/brianmarina.asi",

@@ -106,7 +106,7 @@ bool loadFleet() {
     }
     for (size_t i = 0; i < vessels.size(); ++i) vessels[i].record = snapshot.records[i];
     if(result==LoadResult::Empty) {
-        logLine("Personal Vessel: importing legacy registry without guessing equipment.");
+        logLine("Brian's Marina: importing legacy registry without guessing equipment.");
         return vessels.front().commit(snapshot.records[0]);
     }
     return true;

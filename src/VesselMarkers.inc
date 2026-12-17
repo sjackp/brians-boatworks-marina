@@ -91,16 +91,16 @@ void Vessel::maintainMarker() {
         if (!MAP::BLIP_ADD_MODIFIER(marker, personalBoatStyle)) HUD::SET_BLIP_SPRITE(marker, boatSprite, TRUE);
         if (ownerModifier && !MAP::BLIP_ADD_MODIFIER(marker, ownerModifier)) {
             markerModifier = 0;
-            logLine("Personal Vessel: personal modifier declined.");
+            logLine("Brian's Marina: personal modifier declined.");
         }
         updateMinimapVisibility(live);
         markerFailureLogged = false;
-        logLine(markerFollowsByPosition ? "Personal Vessel: following the live boat by position."
-                  : "Personal Vessel: live boat marker attached.");
+        logLine(markerFollowsByPosition ? "Brian's Marina: following the live boat by position."
+                  : "Brian's Marina: live boat marker attached.");
     } else if (!markerFailureLogged) {
         marker = 0;
         markerFailureLogged = true;
-        logLine("Personal Vessel: game has not accepted the boat marker.");
+        logLine("Brian's Marina: game has not accepted the boat marker.");
     } else {
         marker = 0;
     }

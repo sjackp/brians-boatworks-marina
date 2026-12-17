@@ -40,7 +40,7 @@ void completeDockRegistration(Ped player, Vehicle boat, Vessel& vessel, Record r
         return tell("BuckMe declined payment. Storage is available.");
     }
     char message[160];
-    std::snprintf(message, sizeof(message), "Personal Vessel: payment request %08x, wallet=%08x, BuckMe before=%lld.",
+    std::snprintf(message, sizeof(message), "Brian's Marina: payment request %08x, wallet=%08x, BuckMe before=%lld.",
                   receipt, wallet.id, static_cast<long long>(before));
     logLine(message);
     const auto deadline = GetTickCount64() + 12000;
@@ -49,7 +49,7 @@ void completeDockRegistration(Ped player, Vehicle boat, Vessel& vessel, Record r
         if (PLAYER::PLAYER_PED_ID() != player || STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS()) break;
         const DockWallet current = activeDockWallet();
         if (current.id != wallet.id || current.object != wallet.object) {
-            logLine("Personal Vessel: active wallet changed while waiting for payment.");
+            logLine("Brian's Marina: active wallet changed while waiting for payment.");
             break;
         }
         const int64_t after = registrationCash(current);
@@ -81,7 +81,7 @@ void completeDockRegistration(Ped player, Vehicle boat, Vessel& vessel, Record r
                 vessel.purchasedHull = boat;
             }
             vessel.maintainMarker();
-            if (!DeleteFileW(paymentPath.c_str())) logLine("Personal Vessel: could not clear the completed payment journal.");
+            if (!DeleteFileW(paymentPath.c_str())) logLine("Brian's Marina: could not clear the completed payment journal.");
             std::snprintf(message, sizeof(message), "%s registered in slot %u. BuckMe charged %s.",
                           spec->name, slot+1, dollars(registrationFee).c_str());
             return tell(message);
@@ -90,7 +90,7 @@ void completeDockRegistration(Ped player, Vehicle boat, Vessel& vessel, Record r
         WAIT(0);
     } while (GetTickCount64() < deadline);
     char detail[160];
-    std::snprintf(detail, sizeof(detail), "Personal Vessel: unresolved receipt=%08x expected=%lld last=%lld.",
+    std::snprintf(detail, sizeof(detail), "Brian's Marina: unresolved receipt=%08x expected=%lld last=%lld.",
                   receipt, static_cast<long long>(before-registrationFee), static_cast<long long>(last));
     logLine(detail);
     tell("Payment result unconfirmed. A second charge is blocked. See ViceHook.log.");

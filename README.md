@@ -1,6 +1,6 @@
-# Brian's Boatworks & Marina (drop-in)
+# Brian's Boatworks & Marina
 
-Unlocks Brian's Marina as a usable Marina for personal water vessels.
+Unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
@@ -14,8 +14,8 @@ Close the game and back up your save and `%LOCALAPPDATA%\PersonalVessel`. Copy i
 
 1. VISE 0.6.0
 2. ViceHook 0.3.2
-3. NMVI (drop-in)
-4. The contents of this ZIP
+3. [NMVI drop-in for build 1794606036](https://github.com/sjackp/nmvi/releases/tag/build-1794606036)
+4. The contents of `Brians-Boatworks-and-Marina-v1.0.1.zip`
 
 Launch normally. There is no installer.
 

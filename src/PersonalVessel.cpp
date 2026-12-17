@@ -360,7 +360,7 @@ bool init(int index) {
 using feedback::Note;
 void tell(const char* message) {
     char line[240];
-    std::snprintf(line, sizeof(line), "Personal Vessel: %s", message);
+    std::snprintf(line, sizeof(line), "Brian's Marina: %s", message);
     logLine(line);
     if (delivering && !feedback::active) {
         if(!shopApi || !shopApi->host || shopApi->host->toast(message)!=0) showNotification(line);
@@ -448,7 +448,7 @@ void Vessel::logRecord(const char* label) const {
     equipment::log(label,record.model,record.gear);
     char line[280];
     std::snprintf(line, sizeof(line),
-                  "Personal Vessel: %s model=%016llx position=(%.2f, %.2f, %.2f) heading=%.2f status=%u bounds=(%.2f, %.2f, %.2f) to (%.2f, %.2f, %.2f)",
+                  "Brian's Marina: %s model=%016llx position=(%.2f, %.2f, %.2f) heading=%.2f status=%u bounds=(%.2f, %.2f, %.2f) to (%.2f, %.2f, %.2f)",
                   label, static_cast<unsigned long long>(record.model), record.lastPosition.x, record.lastPosition.y,
                   record.lastPosition.z, record.heading, static_cast<unsigned>(record.status),
                   record.bounds.minimum.x, record.bounds.minimum.y, record.bounds.minimum.z,
@@ -556,7 +556,7 @@ uint64_t chooseDockModel(Ped player) {
     if (!preferredDockworkerFailed) {
         if (validDockModel(preferredDockworkerModel)) return preferredDockworkerModel;
         preferredDockworkerFailed = true;
-        logLine("Personal Vessel: the preferred dockworker model is unavailable on this build.");
+        logLine("Brian's Marina: the preferred dockworker model is unavailable on this build.");
     }
     if (savedDockmasterModel != failedDockmasterModel && validDockModel(savedDockmasterModel)) return savedDockmasterModel;
     Ped ambient{};
@@ -573,7 +573,7 @@ void failDockSpawn(uint64_t model, const char* reason) {
     if (model == preferredDockworkerModel) preferredDockworkerFailed = true;
     failedDockmasterModel = model;
     char line[192];
-    std::snprintf(line, sizeof(line), "Personal Vessel: dockmaster model=%016llx %s.",
+    std::snprintf(line, sizeof(line), "Brian's Marina: dockmaster model=%016llx %s.",
                   static_cast<unsigned long long>(model), reason);
     logLine(line);
     releaseDockModel();
@@ -612,7 +612,7 @@ void maintainDockmaster(Ped player, bool ready) {
             std::swprintf(modelText, ARRAYSIZE(modelText), L"%016llx", static_cast<unsigned long long>(dockmasterModel));
             WritePrivateProfileStringW(L"Dockmaster", L"Model", modelText, dockPath.c_str());
             char line[180];
-            std::snprintf(line, sizeof(line), "Personal Vessel: dockmaster model=%016llx at (%.2f, %.2f, %.2f).",
+            std::snprintf(line, sizeof(line), "Brian's Marina: dockmaster model=%016llx at (%.2f, %.2f, %.2f).",
                           static_cast<unsigned long long>(dockmasterModel), actual.x, actual.y, actual.z);
             logLine(line);
             return tell("Dockmaster at the saved spot. Walk up and press Ctrl+Shift+E.");
@@ -754,7 +754,7 @@ void logCash(const char* stage, const DockWallet& wallet, int64_t total) {
     long long parts[5]{};
     for (size_t i = 0; i < std::size(cashPools); ++i) parts[i] = balance(wallet.id, cashPools[i]);
     char line[256];
-    std::snprintf(line, sizeof(line), "Personal Vessel: %s wallet=%08x checking=%lld pools=[%lld,%lld,%lld,%lld,%lld]",
+    std::snprintf(line, sizeof(line), "Brian's Marina: %s wallet=%08x checking=%lld pools=[%lld,%lld,%lld,%lld,%lld]",
                   stage, wallet.id, static_cast<long long>(total), parts[0], parts[1], parts[2], parts[3], parts[4]);
     logLine(line);
 }
@@ -929,7 +929,7 @@ bool checkRegistration(Vehicle boat, Record& next, DockWallet& wallet, int64_t& 
                     distanceSquared(vessel.record.lastPosition, next.lastPosition) <=
                         deliveryTolerance * deliveryTolerance));
         })) {
-        return reject("This boat may already be registered. Check Personal Vessel before paying.");
+        return reject("This boat may already be registered. Check Brian's Marina before paying.");
     }
     if (!availableSlot()) return reject("All five slots are occupied.");
     const auto* spec = identifyBoat(boat, next);
@@ -1144,7 +1144,7 @@ bool showMarinaPrompt(Hash label) {
     marina.prompt = id;
     HUD::_UI_PROMPT_SET_ENABLED(id, TRUE);
     HUD::_UI_PROMPT_SET_VISIBLE(id, TRUE);
-    logLine(label == payLabel ? "Personal Vessel: hoist Pay prompt." : "Personal Vessel: hoist Inspect prompt.");
+    logLine(label == payLabel ? "Brian's Marina: hoist Pay prompt." : "Brian's Marina: hoist Inspect prompt.");
     return true;
 }
 
@@ -1155,7 +1155,7 @@ void probeAttendant() {
     auto model = vh::invoke<uint64_t>(0x39FE8C2E5FF208F9ull, attendantId);
     auto outfit = vh::invoke<uint32_t>(0x8213FCAC2369AA2Bull, attendantId);
     char line[160];
-    std::snprintf(line, sizeof(line), "Personal Vessel: Brian's attendant ea2163f5 model=%016llx outfit=%08x.",
+    std::snprintf(line, sizeof(line), "Brian's Marina: Brian's attendant ea2163f5 model=%016llx outfit=%08x.",
                   static_cast<unsigned long long>(model), outfit);
     logLine(line);
     logged = true;
@@ -1847,7 +1847,7 @@ Clearance checkWaterSpace(Vector3 position, float heading, const Bounds& hull, P
             reinterpret_cast<Any>(&point), reinterpret_cast<Any>(&normal), reinterpret_cast<Any>(&obstacle), FALSE);
         if (state == 2 && hit == 1) {
             char message[150];
-            std::snprintf(message, sizeof(message), "Personal Vessel: delivery collision hit entity=%d at (%.2f, %.2f, %.2f).",
+            std::snprintf(message, sizeof(message), "Brian's Marina: delivery collision hit entity=%d at (%.2f, %.2f, %.2f).",
                           obstacle.valid(), point.x, point.y, point.z);
             logLine(message);
             return Clearance::Blocked;
@@ -2314,7 +2314,7 @@ bool supportVerified() {
     for (uint64_t id : natives) {
         if (nativeExists(id)) continue;
         char line[100];
-        std::snprintf(line, sizeof(line), "Personal Vessel: missing native %016llx.",
+        std::snprintf(line, sizeof(line), "Brian's Marina: missing native %016llx.",
                       static_cast<unsigned long long>(id));
         logLine(line);
         return false;

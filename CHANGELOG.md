@@ -1,8 +1,10 @@
 # Changelog
 
-## Drop-in update
+## 1.0.1
 
 Copy the release ZIP into Vodka and launch normally. Marina uses NMVI to generate its shop and phone screens at startup. The ZIP ships without generated Rockstar UI assets.
+
+The duplicate registration warning and fallback notifications use the Brian's Marina name. Existing fleet and customization data use the same storage paths.
 
 ## 1.0.0
 
