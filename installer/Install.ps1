@@ -50,7 +50,7 @@ function Write-Safe($path,[byte[]]$bytes) {
     } finally { if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) } }
 }
 try {
-    Check-Hash "$here\mod.json" '5f5b6d19eb348c48b72edb48b3523292aba322c89a69cff3c486f3a3e2968cbe'
+    Check-Hash "$here\mod.json" '310d3d30ce08341269ad059d965eb2ee69e48c666f6f5a2f7eb8c2c41a565ef4'
     $mod = Get-Content -LiteralPath "$here\mod.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     Write-Host $mod.name
     $config = "$env:APPDATA\app.skuza.vodka\launcher-config.json"
@@ -66,6 +66,9 @@ try {
     $record = "NMVI-installed/$($mod.id)"
     $state = Target "$record/files.json"
     $valid = @($mod.files.psobject.Properties.Name) + @($mod.resources.psobject.Properties.Name)
+    # The old plugin must never load alongside brianmarina.asi.
+    $legacy = 'mods/PersonalVessel.asi'
+    $valid += $legacy
     $old = @{}
     if ([IO.File]::Exists($state)) {
         $saved = Get-Content -LiteralPath $state -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -142,6 +145,17 @@ try {
         $entries += [pscustomobject]@{path=$rel;hash=$hash;original=$original}
         Write-Host "$($hash.Substring(0,12)) $rel"
     }
+    $legacyPath = Target $legacy
+    $legacyHash = $null
+    if ([IO.File]::Exists($legacyPath)) {
+        $legacyHash = Sha ([IO.File]::ReadAllBytes($legacyPath))
+        if ($old.ContainsKey($legacy)) {
+            if ($old[$legacy].hash -ne $legacyHash) { throw 'Previous plugin changed. Back it up and move it before updating.' }
+        } else {
+            $entries += [pscustomobject]@{path=$legacy;hash=$legacyHash;original=$legacyHash}
+        }
+        Write-Host 'Migrating the previous Marina plugin to brianmarina.asi.'
+    }
     foreach ($rel in $old.Keys) { if (!$install.Contains($rel)) { $entries += $old[$rel] } }
     if ($Check) { Write-Host 'Check passed. No runner files changed.'; exit 0 }
     foreach ($item in $entries) {
@@ -153,6 +167,13 @@ try {
     }
     $json = ConvertTo-Json -InputObject @($entries)
     Write-Safe $state ([Text.Encoding]::UTF8.GetBytes($json))
+    if ($legacyHash) {
+        Check-Hash (Target $legacy) $legacyHash
+        $retired = Target "$record/previous/PersonalVessel.asi.bak"
+        Write-Safe $retired ([IO.File]::ReadAllBytes($legacyPath))
+        Check-Hash $retired $legacyHash
+        [IO.File]::Delete($legacyPath)
+    }
     foreach ($rel in $install.Keys) {
         $path = Target $rel
         $hash = Sha $install[$rel]

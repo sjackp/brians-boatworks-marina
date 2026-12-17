@@ -10,4 +10,4 @@ function Build-Plugin($name, $options) {
     Get-FileHash -LiteralPath "$dest/$name"
 }
 $common = @('-std=c++17','-Wall','-Wextra','-Werror') + $inc
-Build-Plugin 'PersonalVessel.asi' ($common + @("-I$NmviSdk","$PSScriptRoot/src/PersonalVessel.cpp","$ViceHookSdk/lib/ViceHook.lib",'-luser32'))
+Build-Plugin 'brianmarina.asi' ($common + @("-I$NmviSdk","$PSScriptRoot/src/PersonalVessel.cpp","$ViceHookSdk/lib/ViceHook.lib",'-luser32'))

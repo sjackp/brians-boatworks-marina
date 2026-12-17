@@ -24,7 +24,7 @@ The installer keeps original files under `NMVI-installed` in the runner. It rest
 
 ## Compatibility
 
-Visit the marina on foot to inspect a boat. Check the quoted price before confirming. Use the phone to request a registered boat. The installer keeps the plugin filename `PersonalVessel.asi` and the existing storage location `%LOCALAPPDATA%\PersonalVessel` for compatibility. Back up that folder and your save before testing. Uninstalling leaves your fleet, customization and in-game transactions intact.
+Visit the marina on foot to inspect a boat. Check the quoted price before confirming. Use the phone to request a registered boat. The installer uses `brianmarina.asi`, backs up and removes the previous plugin filename, and keeps the existing storage location `%LOCALAPPDATA%\PersonalVessel` for compatibility. Back up that folder and your save before testing. Uninstalling leaves your fleet, customization and in-game transactions intact.
 
 ## Credits
 

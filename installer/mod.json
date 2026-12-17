@@ -50,7 +50,7 @@
   ],
   "version": "1.0.0",
   "files": {
-    "mods/PersonalVessel.asi": "c7018dce08ca0801dbb31dc4040dd80affb7f28cedf313898333d08bd8bfe85e",
+    "mods/brianmarina.asi": "9591700c6f147acd2d86047703b27e37a113e519f5708028cd6346cb64017866",
     "scripts/nmvi_app_personal_vessel.png": "570ef9833b5077c10324dd68efb979bc4c0309176bbf248769d3de954dc70841",
     "NativeUIVI-probe/stream/clients/marina/client.ini": "927c4fb66997f149acd6bcdf10ac4f502eebdd3e7c22da2efdccae25c1053352"
   },
