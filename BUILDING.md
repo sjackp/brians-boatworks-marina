@@ -22,3 +22,7 @@ zig c++ -std=c++17 -O2 tests/Sale.cpp -o build/Sale.exe
 ```
 
 The compiler can generate a distinct build ID. Verify the compiled sections before changing any pinned digest.
+
+Pass `--installer` to the same package command to build a separate installer ZIP. The installer payload contains the pinned VISE loader and profiles, the genuine ViceHook runtime in mods, and NMVI's VFS plugin and configuration. It excludes optional VISE plugins. Run Install-Marina.cmd from the extracted ZIP. The installer targets standard Vodka and keeps per-install backups under Marina-Backups.
+
+Smoke test on a disposable standard Vodka runner with Xbox build 1794606036 before distributing. Check startup, the reported ViceHook version, the VFS recipe, the Marina shop and the phone app.

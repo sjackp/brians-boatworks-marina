@@ -6,9 +6,23 @@ Register, repair, customize, store, sell and request your boats through the mari
 
 ## Requirements
 
-Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through Vodka, VISE 0.6.0 and ViceHook 0.3.2. The ZIP includes VISE 0.6.0, the ViceHook 0.3.2 runtime, and NMVI drop-in for build 1794606036.
+Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through standard Vodka. Both downloads include VISE 0.6.0, the ViceHook 0.3.2 runtime, and NMVI drop-in for build 1794606036.
 
-## Install
+## Install with the guided installer
+
+1. Close the game and Vodka.
+2. Download the **installer ZIP** from the [1.0.2 release](https://github.com/sjackp/brians-boatworks-marina/releases/tag/v1.0.2) and extract the whole ZIP to a folder.
+3. Open `Install-Marina.cmd` and select the standard Vodka folder containing `vodka.exe`.
+4. Review the files marked **ADD** or **BACK UP AND REPLACE**, then type **YES** if you want to proceed. Switching to ViceHook 0.3.2 may affect other mods that need a newer version.
+5. Launch Vodka normally. To undo the install, close Vodka and run `Undo-Marina.cmd` from the same extracted folder. Undo restores verified originals from `Marina-Backups` and removes files the installer added. It stops if a file has changed since installation.
+
+The two `.cmd` files start the bundled PowerShell script for install or undo. The installer uses local files from the ZIP and runs under your current Windows account. You can inspect the [command launcher](https://github.com/sjackp/brians-boatworks-marina/blob/main/installer/Install-Marina.cmd) and [PowerShell source](https://github.com/sjackp/brians-boatworks-marina/blob/main/installer/Install-Marina.ps1) before running them, or use the manual ZIP below.
+
+Use a separate standard Vodka installation if you normally use AmericasLauncher. The guided installer stops on a launcher-managed runner. If you installed an older version through the legacy installers, run the matching Marina uninstaller first, then the original NMVI uninstaller.
+
+## Manual install
+
+Use `Brians-Boatworks-and-Marina-v1.0.2.zip` for this method.
 
 Close the game and back up your game saves and marina fleet files. Copy the packages into the Vodka folder containing `vodka.exe` in this order.
 
@@ -52,7 +66,7 @@ In the paint picker, use Up/Down for paint channels and Left/Right for swatches.
 
 ## Remove
 
-Close the game. Remove `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` from Vodka. You can also remove the sailboat icon listed under `scripts` in the Marina ZIP. Keep your fleet files if you plan to reinstall. If no other mods use NMVI, see the removal steps in `NMVI-README.md`.
+For a guided install, use `Undo-Marina.cmd` as described above. For a manual install, close the game and remove `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` from Vodka. You can also remove the sailboat icon listed under `scripts` in the Marina ZIP. Keep your fleet files if you plan to reinstall. If no other mods use NMVI, see the removal steps in `NMVI-README.md`.
 
 ## Credits
 
