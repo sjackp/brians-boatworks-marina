@@ -1,20 +1,20 @@
 # Brian's Boatworks & Marina
 
-Unlocks Brian's Marina as a working marina for your boats.
+Version 1.0.2 unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
 ## Requirements
 
-Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through Vodka, VISE 0.6.0 and ViceHook 0.3.2. The Marina ZIP includes [NMVI drop-in for build 1794606036](https://github.com/sjackp/nmvi/releases/tag/build-1794606036).
+Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through Vodka, VISE 0.6.0 and ViceHook 0.3.2. The ZIP includes VISE 0.6.0, the ViceHook 0.3.2 runtime, and NMVI drop-in for build 1794606036.
 
 ## Install
 
 Close the game and back up your game saves and marina fleet files. Copy the packages into the Vodka folder containing `vodka.exe` in this order.
 
-1. VISE 0.6.0
-2. ViceHook 0.3.2
-3. The contents of `Brians-Boatworks-and-Marina-v1.0.1.zip` (Marina and NMVI)
+1. Extract `dependencies/VISE-Runner-Bundle-0.6.0-windows-x64.zip` and follow its installation instructions for Vodka.
+2. Copy `dependencies/ViceHook-0.3.2/ViceHook.dll` into Vodka's `mods` folder. Back up any current ViceHook DLL first. If other mods require a different ViceHook version, use a separate compatible Vodka installation for Marina.
+3. Copy the ZIP's `mods`, `plugins`, `scripts`, `NativeUIVI-probe` and `vise-vfs.ini` into the same Vodka folder.
 
 Let the ZIP replace `plugins/vise-vfs.asi` and `vise-vfs.ini`. Back up those files first if you customized them. Launch normally.
 
@@ -31,10 +31,12 @@ In free roam, drive a supported boat to the boat lift at Brian's Marina. Stop in
 | In the shop | Xbox | PlayStation | Keyboard |
 | --- | --- | --- | --- |
 | Move between rows or preview options | D-pad | D-pad | Arrow keys |
-| Switch shop tabs | LB / RB | L1 / R1 | Page Up / Page Down |
+| Switch shop tabs or paint color groups | LB / RB | L1 / R1 | Q / Tab or Page Up / Page Down |
 | Select or keep a preview | A | Cross | Enter |
-| Cancel a preview | B | Circle | Backspace |
+| Cancel a preview | B | Circle | Esc or Backspace |
 | Exit the shop | Hold B for 3 seconds | Hold Circle for 3 seconds | Hold Backspace for 3 seconds |
+
+In the paint picker, use Up/Down for paint channels and Left/Right for swatches. Use Up/Down for liveries. Shift+Tab also goes to the previous shop tab or color group. The phone uses the game's native keyboard controls.
 
 ## Register, customize or sell a boat
 

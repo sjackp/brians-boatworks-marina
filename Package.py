@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
-archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.1.zip"
+archive = root / "dist" / "Brians-Boatworks-and-Marina-v1.0.2.zip"
 files = {
     "Brians-Boatworks-README.md": root / "README.md",
     "mods/brianmarina.asi": root / "build/brianmarina.asi",
@@ -18,18 +18,33 @@ files = {
 for license_file in (root / "licenses").iterdir():
     files[f"licenses/Brians-Boatworks/{license_file.name}"] = license_file
 
+def pinned(path, digest):
+    data = Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise SystemExit(f"Unexpected dependency hash: {Path(path).name}")
+    return data
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python Package.py <published NMVI drop-in ZIP>")
-    nmvi = Path(sys.argv[1]).read_bytes()
-    if hashlib.sha256(nmvi).hexdigest() != "789e24c6eac847f65a31224150f927dc900b1e7f2f8b2889fc194780192085a4":
-        raise SystemExit("Use the published NMVI drop-in ZIP for build 1794606036.")
+    if len(sys.argv) != 5:
+        raise SystemExit("Usage: python Package.py <NMVI drop-in ZIP> <VISE 0.6.0 ZIP> <ViceHook 0.3.2 ZIP> <MinHook LICENSE.txt>")
+    nmvi = pinned(sys.argv[1], "789e24c6eac847f65a31224150f927dc900b1e7f2f8b2889fc194780192085a4")
+    vise = pinned(sys.argv[2], "b4ca6e45c62f8eab523cbfc78bdc386831e7e908ee271f745964c14f002515ae")
+    vicehook = pinned(sys.argv[3], "b8afc0b6759130c00207a39602c1535b7ff3e21768f4b8afcac63ad3743ffaea")
     payload = {name: path.read_bytes() for name, path in files.items()}
     with ZipFile(BytesIO(nmvi)) as dependency:
         for entry in dependency.infolist():
             if entry.filename in payload:
                 raise SystemExit(f"Duplicate package path: {entry.filename}")
             payload[entry.filename] = dependency.read(entry)
+    payload["dependencies/VISE-Runner-Bundle-0.6.0-windows-x64.zip"] = vise
+    runtime = "dependencies/ViceHook-0.3.2"
+    with ZipFile(BytesIO(vicehook)) as dependency:
+        for source, name in (("bin/ViceHook.dll", "ViceHook.dll"),
+                             ("LICENSE", "LICENSE.txt"), ("NOTICE.md", "NOTICE.md")):
+            payload[f"{runtime}/{name}"] = dependency.read(source)
+    payload[f"{runtime}/MinHook-LICENSE.txt"] = Path(sys.argv[4]).read_bytes()
+    payload[f"{runtime}/NativeDB-LICENSE.txt"] = payload["licenses/NMVI/NativeDB-LICENSE.txt"]
     archive.parent.mkdir(exist_ok=True)
     with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=9) as package:
         for name, content in sorted(payload.items()):

@@ -68,15 +68,30 @@ unsigned sample() {
         for(int i:{0,2}) if(PAD::IS_CONTROL_PRESSED(i,a) || PAD::IS_CONTROL_PRESSED(i,b)) return true;
         return false;
     };
+    auto key=[](int vk){return (GetAsyncKeyState(vk)&0x8000)!=0;};
     unsigned out=dual::sample()|sdl()|xbox();
-    if(pressed(0xa65ebab4,0x3178e7fd) || (GetAsyncKeyState(VK_LEFT)&0x8000)) out|=left;
-    if(pressed(0xdeb34313,0x6879971c) || (GetAsyncKeyState(VK_RIGHT)&0x8000)) out|=right;
-    if(pressed(0xe885ef16,0xc7f64f50) || (GetAsyncKeyState(VK_PRIOR)&0x8000)) out|=previous;
-    if(pressed(0x17bec168,0xaa9288fd) || (GetAsyncKeyState(VK_NEXT)&0x8000)) out|=following;
-    if(GetAsyncKeyState(VK_UP)&0x8000) out|=up;
-    if(GetAsyncKeyState(VK_DOWN)&0x8000) out|=down;
-    if(GetAsyncKeyState(VK_RETURN)&0x8000) out|=accept;
-    if(GetAsyncKeyState(VK_BACK)&0x8000) out|=back;
+    if(pressed(0xa65ebab4,0x3178e7fd) || key(VK_LEFT)) out|=left;
+    if(pressed(0xdeb34313,0x6879971c) || key(VK_RIGHT)) out|=right;
+
+    // The native NavigatePage event has no direction. Resolve the stock
+    // keyboard keys before consulting the PAD aliases for the same event.
+    const bool tab=key(VK_TAB) && !key(VK_MENU) && !key(VK_CONTROL);
+    const bool reverse=tab && key(VK_SHIFT);
+    const bool prevKey=key('Q') || key(VK_PRIOR) || reverse;
+    const bool nextKey=key(VK_NEXT) || (tab && !reverse);
+    if(prevKey || nextKey) {
+        out&=~(previous|following);
+        if(prevKey) out|=previous;
+        if(nextKey) out|=following;
+    } else {
+        if(pressed(0xe885ef16,0xc7f64f50)) out|=previous;
+        if(pressed(0x17bec168,0xaa9288fd)) out|=following;
+    }
+
+    if(key(VK_UP)) out|=up;
+    if(key(VK_DOWN)) out|=down;
+    if(key(VK_RETURN)) out|=accept;
+    if(key(VK_BACK) || key(VK_ESCAPE)) out|=back;
     return out;
 }
 }

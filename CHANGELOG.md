@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+Adds Q/Tab navigation for shop tabs and paint color groups, Shift+Tab for previous, and Esc for preview cancellation. Includes the pinned VISE 0.6.0 bundle, ViceHook 0.3.2 runtime and NMVI drop-in.
+
 ## 1.0.1
 
 Copy the release ZIP into Vodka and launch normally. Marina uses NMVI to generate its shop and phone screens at startup. The ZIP ships without generated Rockstar UI assets.
