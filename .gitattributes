@@ -3,3 +3,4 @@
 *.ini -text
 *.txt -text
 *.cmd text eol=crlf
+drop-in/client.ini text eol=crlf
