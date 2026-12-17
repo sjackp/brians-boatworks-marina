@@ -6,7 +6,7 @@ Register, repair, customize, store, sell and request your boats through the mari
 
 ## Requirements
 
-Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through Vodka, VISE 0.6.0, ViceHook 0.3.2 and the **drop-in version of NMVI**. The older installer version of NMVI cannot build these menus.
+Windows x64, GTA VI Xbox 1.0.2.1 (build 1794606036) running through Vodka, VISE 0.6.0 and ViceHook 0.3.2. The Marina ZIP includes [NMVI drop-in for build 1794606036](https://github.com/sjackp/nmvi/releases/tag/build-1794606036).
 
 ## Install
 
@@ -14,10 +14,9 @@ Close the game and back up your game saves and marina fleet files. Copy the pack
 
 1. VISE 0.6.0
 2. ViceHook 0.3.2
-3. [NMVI drop-in for build 1794606036](https://github.com/sjackp/nmvi/releases/tag/build-1794606036)
-4. The contents of `Brians-Boatworks-and-Marina-v1.0.1.zip`
+3. The contents of `Brians-Boatworks-and-Marina-v1.0.1.zip` (Marina and NMVI)
 
-Launch normally. There is no installer.
+Let the ZIP replace `plugins/vise-vfs.asi` and `vise-vfs.ini`. Back up those files first if you customized them. Launch normally.
 
 **Upgrading from the old installer?** Run the original Marina uninstaller first, then the original NMVI uninstaller. After copying the ZIP, check that `brianmarina.asi` is the only Marina plugin in Vodka's `mods` folder. Keep your fleet files to carry over your boats and customization.
 
@@ -51,7 +50,7 @@ In free roam, drive a supported boat to the boat lift at Brian's Marina. Stop in
 
 ## Remove
 
-Close the game. Remove `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` from Vodka. You can also remove the sailboat icon listed under `scripts` in the Marina ZIP. Keep your fleet files if you plan to reinstall.
+Close the game. Remove `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` from Vodka. You can also remove the sailboat icon listed under `scripts` in the Marina ZIP. Keep your fleet files if you plan to reinstall. If no other mods use NMVI, see the removal steps in `NMVI-README.md`.
 
 ## Credits
 

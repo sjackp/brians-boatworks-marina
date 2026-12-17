@@ -6,7 +6,7 @@ Use Zig 0.17.1, the ViceHook 0.3.2 SDK and a VISE source checkout at `e3be05ee3b
 .\Build.ps1 -Vise ..\VISE -ViceHookSdk ..\ViceHook\SDK -NmviSdk ..\nmvi\sdk
 ```
 
-Plugins appear in `build`. Run `python Package.py` to create the drop-in ZIP under `dist`.
+Plugins appear in `build`. Download [NMVI-Native-Menus-VI-1794606036-drop-in.zip](https://github.com/sjackp/nmvi/releases/tag/build-1794606036) and pass its local path to `python Package.py` to create the bundled drop-in ZIP under `dist`.
 
 The drop-in package ships the client declaration, transformation recipe, phone icon and plugin. NMVI builds the five shop screens and phone screen at launch. Keep generated UI files out of release packages. The installer sources are retained for the previous installer-based release.
 
