@@ -1,8 +1,14 @@
 # Changelog
 
+## 1.0.4
+
+Players install ViceHook and VISE separately. Marina bundles NMVI 0.2.0 with VISE 0.7.1 add-on `.ztyp` handling. The guided installer checks dependencies and detects a conflicting standalone loader before making changes. NMVI's provider and configuration replacements are backed up for undo.
+
+The author reported that Marina, NMVI, Glove Compartment and Too Much Baggage worked in game on ViceHook 0.13.0 and 0.14.0 with keyboard and mouse. VISE 0.7.1 is recommended. The new provider passed only offline checks on VISE 0.6.0. Marina and NMVI passed in-game tests on VISE 0.7.1 with ViceHook 0.14.0 and 0.14.2. Custom prop (`.ztyp`) loading remains untested in game. The installer recognizes official ViceHook 0.14.2, which passed offline import and installer checks.
+
 ## 1.0.3
 
-Supports ViceHook 0.3.2 or newer. Marina uses the runtime pad-state API when available. The guided installer keeps existing ViceHook DLLs and prompts before replacing a conflicting root loader. The manual ZIP keeps the official 0.14.0 DLL in an optional folder. Bundles NMVI build patch 1794606036.1.
+Supports ViceHook 0.3.2 or newer. Marina uses the runtime pad-state API when available. The guided installer keeps existing ViceHook DLLs and prompts before replacing a conflicting root loader. The manual ZIP keeps the official 0.14.0 DLL in an optional folder. Bundles NMVI 0.1.1 (tag `build-1794606036.1`).
 
 On ViceHook 0.14.0 with Xbox build 1794606036, a live run verified startup, the Marina shop and phone app, keyboard navigation, and recalling and storing a boat. Live checks remain open for ViceHook 0.3.2 and 0.13.0, buying and selling, and a second launch.
 
