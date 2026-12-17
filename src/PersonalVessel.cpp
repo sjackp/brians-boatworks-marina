@@ -2363,8 +2363,7 @@ void run() {
     const bool hasMarina = marinaSupported();
     shopTest::enabled=hasMarina;
     if (recovery == Recovery::Restored) tell("Brian's Marina: paid registration recovered. No new charge.");
-    else if (recovery == Recovery::None) tell(hasMarina ? "Brian's Marina | NMVI | Inspect at the dock. Hold Back 3s to exit."
-                   : "Marina natives unavailable. Use keyboard recall.");
+    else if (recovery == Recovery::None && !hasMarina) tell("Marina natives unavailable. Use keyboard recall.");
     const bool tracePhone=nativeExists(0x0D8086C86FDC8EFCull);
     ULONGLONG nextCheck = 0, observationReadyAt = 0, nextReturnCheck = 0;
     while (true) {

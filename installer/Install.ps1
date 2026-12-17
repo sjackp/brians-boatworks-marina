@@ -50,7 +50,7 @@ function Write-Safe($path,[byte[]]$bytes) {
     } finally { if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) } }
 }
 try {
-    Check-Hash "$here\mod.json" '310d3d30ce08341269ad059d965eb2ee69e48c666f6f5a2f7eb8c2c41a565ef4'
+    Check-Hash "$here\mod.json" '95ed1cf9320cb12d224b60d6b33174b50856d938418fafc667bfffdb5751e4d2'
     $mod = Get-Content -LiteralPath "$here\mod.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     Write-Host $mod.name
     $config = "$env:APPDATA\app.skuza.vodka\launcher-config.json"
