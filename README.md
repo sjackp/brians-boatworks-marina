@@ -1,6 +1,6 @@
 # Brian's Boatworks & Marina (drop-in)
 
-*Mods that feel like they belong.*
+Unlocks Brian's Marina as a usable Marina for personal water vessels.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
