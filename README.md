@@ -1,6 +1,6 @@
 # Brian's Boatworks & Marina
 
-[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install-with-the-guided-installer) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
+[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install-with-the-guided-installer) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) 
 
 Version 1.0.4 unlocks Brian's Marina as a working marina for your boats.
 
