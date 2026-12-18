@@ -1,5 +1,7 @@
 # Brian's Boatworks & Marina
 
+[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
+
 Version 1.0.4 unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
