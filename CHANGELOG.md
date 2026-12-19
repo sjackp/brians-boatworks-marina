@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Loads directly through Vodka and builds the marina's shop and phone resources from the local game at startup.
+- Carries forward the existing fleet. The Respray preview camera checks sightlines when choosing a position.
+
 ## 1.0.4
 
 Players install ViceHook and VISE separately. Marina bundles NMVI 0.2.0 with VISE 0.7.1 add-on `.ztyp` handling. The guided installer checks dependencies and detects a conflicting standalone loader before making changes. NMVI's provider and configuration replacements are backed up for undo.

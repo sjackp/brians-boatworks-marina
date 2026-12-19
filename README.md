@@ -1,41 +1,32 @@
 # Brian's Boatworks & Marina
 
-[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install-with-the-guided-installer) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) 
+[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh)
 
-Version 1.0.4 unlocks Brian's Marina as a working marina for your boats.
+Version 0.3.0 unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
 ## Requirements
 
-- Windows x64, standard Vodka and GTA VI Xbox 1.0.2.1 (build `1794606036`).
-- [ViceHook 0.3.2 or newer](https://github.com/0x000NULL/vicehook/releases). The author tested 0.13.0 and 0.14.0 in game with keyboard and mouse. Marina also passed live tests on 0.14.2.
-- [VISE 0.7.1, Windows x64 runner bundle](https://github.com/letilav0/VISE/releases/tag/v0.7.1) is recommended. The new provider passed only offline checks on VISE 0.6.0. Marina 1.0.4 and NMVI 0.2.0 were tested in game on VISE 0.7.1 with ViceHook 0.14.0 and 0.14.2.
+Windows x64, GTA VI Xbox **1.0.2.1** (build `1794606036`) and a Vodka runner with its built-in native DLL mod loader. No separate ViceHook, VISE or NMVI installation is required.
 
-Marina includes NMVI. Install VISE first, then ViceHook, then Marina. Copy ViceHook's `bin/ViceHook.dll` into `mods`. Keep VISE's `xinput1_4.dll` at the runner root. ViceHook 0.14.2 does not ship a standalone loader in its main ZIP. Its optional loader command can replace the VISE loader when given a separate loader and `-Replace`. In a VISE runner, copy only `bin/ViceHook.dll` to `mods` and skip ViceHook's `install.bat`.
+Enable only one of the standalone Home Sweet Home and Brian's Marina builds per game session. Both use the same game timer hook.
 
-## Install with the guided installer
+## Install
 
-1. Close Vodka and the game. Extract `Brians-Boatworks-and-Marina-v1.0.4-installer.zip` to its own folder.
-2. Open `Install-Marina.cmd` and select the standard Vodka folder containing `vodka.exe`.
-3. Review the dependency checks and the list of files to add or replace. Type **YES** to proceed. NMVI's replacement `plugins/vise-vfs.asi`, its `vise-vfs.ini` and any other replaced files are backed up under `Marina-Backups`.
-4. Launch Vodka normally.
+1. Close the game and Vodka. Back up your save and `%LOCALAPPDATA%\PersonalVessel`, which holds your fleet.
+2. If upgrading from a guided install, run the matching old `Undo-Marina.cmd` before installing 0.3.0. For an older manual install, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the runner. Use a clean Vodka profile if the old NMVI streaming provider is still active.
+3. Extract the ZIP. Copy the contents of its `mods` folder into your Vodka `mods` folder. You should have `mods/BriansMarina.dll` and `mods/BriansMarina/` beside each other.
+4. On a profile that already uses VISE for its UI, also copy the supplied `scripts/nmvi_app_personal_vessel.png` to the runner's `scripts` folder. Back up an existing copy before replacing it.
+5. Launch Vodka normally and approach Brian's Marina by boat in free roam.
 
-Use `Undo-Marina.cmd` from the installer ZIP that created the backup. For a 1.0.2 or 1.0.3 rollback, run its matching old undo before installing 1.0.4, then restore the required runtimes if needed. For legacy installations, use the original Marina uninstaller followed by the original NMVI uninstaller.
+## Uninstall
 
-## Manual install
-
-Install VISE and ViceHook as described above. Close Vodka and extract `Brians-Boatworks-and-Marina-v1.0.4.zip` to a separate folder. Back up matching files, especially `plugins/vise-vfs.asi` and `vise-vfs.ini`, then copy `mods`, `plugins`, `scripts`, `NativeUIVI-probe`, `licenses` and `vise-vfs.ini` into the runner. Launch Vodka normally.
-
-Reinstall NMVI after updating VISE. A VISE update can restore its stock `plugins/vise-vfs.asi`. Both providers hook the same streaming functions, so keep one copy active. NMVI's replacement supports VISE 0.7.1's add-on `.ztyp` handling, including deferring MapTypesStore requests until companion assets are registered. Custom prop (`.ztyp`) loading remains untested in game.
-
-## Recover from a ViceHook downgrade
-
-If Marina 1.0.2 downgraded ViceHook, close Vodka, back up the DLL in `mods`, and reinstall your preferred [official ViceHook runtime](https://github.com/0x000NULL/vicehook/releases) there. Keep VISE's root loader and copy only `bin/ViceHook.dll` into `mods`. Skip ViceHook's `install.bat` in a VISE runner. If you intend to use the old Marina undo, run it before restoring ViceHook.
+Close the game and Vodka. Remove `mods/BriansMarina.dll` and the `mods/BriansMarina/` folder. If you installed the optional phone icon, remove it or restore the copy it replaced. You can also remove `mods/BriansMarina.log` and `mods/BriansMarina.log.previous`. Keep `%LOCALAPPDATA%\PersonalVessel` to retain your fleet for reinstalling.
 
 ## What happens at launch
 
-No Rockstar files are included. `recipe.txt` describes how to arrange menu parts that NMVI gets from your running game. The five shop pages and the phone page are built and checked on every launch. If one cannot be built, the marina menus stay off, the stock shop and phone keep working, and `vise.log` gives the reason on lines starting with `[nmvi]`.
+The DLL assembles the marina screens from your local game using the included recipe. Check `mods/BriansMarina.log` if the menus fail to load.
 
 ## Open the marina shop
 
@@ -63,14 +54,10 @@ In the paint picker, use Up/Down for paint channels and Left/Right for swatches.
 2. Choose a boat from the stored list and select **Request**. Close the phone and wait for delivery.
 3. To store a boat that's already out, stop it and step clear. In the app, select the boat from the active list and choose **Return to Storage**.
 
-## Remove
-
-For a guided install, use `Undo-Marina.cmd` as described above. For a manual install, close the game and remove `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` from Vodka. You can also remove the sailboat icon listed under `scripts` in the Marina ZIP. Keep your fleet files if you plan to reinstall. If no other mods use NMVI, see the removal steps in `NMVI-README.md`.
-
 ## Getting help
 
 For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/H2VmPuv2kh) or [Fluxer](https://fluxer.gg/Z0qk4uIE) and start a post in **#feedback**. Use one post per bug or idea.
 
 ## Credits
 
-VISE by letilav0 and ViceHook by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. See `licenses/Brians-Boatworks`. This is an independent mod with no affiliation with Rockstar Games.
+Includes adapted VISE, ViceHook, NMVI and MinHook code. VISE is by letilav0 and ViceHook is by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. See `licenses/Brians-Boatworks`. This is an independent mod with no affiliation with Rockstar Games.
