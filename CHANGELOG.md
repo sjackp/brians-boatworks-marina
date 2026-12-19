@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0
+## 1.2
 
 - Loads directly through Vodka and builds the marina's shop and phone resources from the local game at startup.
 - Carries forward the existing fleet. The Respray preview camera checks sightlines when choosing a position.

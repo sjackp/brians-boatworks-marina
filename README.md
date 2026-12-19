@@ -2,7 +2,7 @@
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh)
 
-Version 0.3.0 unlocks Brian's Marina as a working marina for your boats.
+Version 1.2 unlocks Brian's Marina as a working marina for your boats.
 
 Register, repair, customize, store, sell and request your boats through the marina and phone.
 
@@ -15,7 +15,7 @@ Enable only one of the standalone Home Sweet Home and Brian's Marina builds per 
 ## Install
 
 1. Close the game and Vodka. Back up your save and `%LOCALAPPDATA%\PersonalVessel`, which holds your fleet.
-2. If upgrading from a guided install, run the matching old `Undo-Marina.cmd` before installing 0.3.0. For an older manual install, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the runner. Use a clean Vodka profile if the old NMVI streaming provider is still active.
+2. If upgrading from a guided install, run the matching old `Undo-Marina.cmd` before installing 1.2. For an older manual install, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the runner. Use a clean Vodka profile if the old NMVI streaming provider is still active.
 3. Extract the ZIP. Copy the contents of its `mods` folder into your Vodka `mods` folder. You should have `mods/BriansMarina.dll` and `mods/BriansMarina/` beside each other.
 4. On a profile that already uses VISE for its UI, also copy the supplied `scripts/nmvi_app_personal_vessel.png` to the runner's `scripts` folder. Back up an existing copy before replacing it.
 5. Launch Vodka normally and approach Brian's Marina by boat in free roam.
