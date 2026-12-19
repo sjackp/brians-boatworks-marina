@@ -2,8 +2,9 @@
 
 ## 1.2
 
-- Loads directly through Vodka and builds the marina's shop and phone resources from the local game at startup.
-- Carries forward the existing fleet. The Respray preview camera checks sightlines when choosing a position.
+- Turn on **Native mods** in Vodka to use the marina. No ViceHook, VISE or NMVI needed.
+- Your boats carry over from the previous version.
+- The respray camera now checks for walls and other obstructions.
 
 ## 1.0.4
 
