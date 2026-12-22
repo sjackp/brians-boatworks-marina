@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3
+
+- Fixed the marina's map icon, shop and phone app not appearing on larp-more-better.
+- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2, together with my other mods.
+- To update from 1.2 or 1.2.2, close the game and replace `BriansMarina.dll`. Your boats stay.
+
 ## 1.2.2
 
 - Updated Marina's phone initialization so its app can appear alongside Homestead's. Both apps opened in testing with Homestead 0.2.0-rc.23 on Vodka.
