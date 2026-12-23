@@ -1,4 +1,4 @@
-# Brian's Boatworks & Marina 1.2.3
+# Brian's Boatworks & Marina 1.2.4
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
@@ -9,26 +9,41 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 ## Install
 
-1. In Vodka, turn on **Native mods** and click **Open folder** next to **Mods folder**. Close the game if it’s running.
-2. Unzip the download. Copy everything inside the ZIP’s `mods` folder into the mods folder you opened in Vodka.
+1. Close the game and open your mods folder:
+   - **Vodka:** turn on **Native mods**, then click **Open folder** next to **Mods folder**.
+   - **larp-more-better and LarpCity:** open the `mods` folder next to the `bin` folder.
+2. Unzip the download. Copy everything inside the ZIP’s `mods` folder into your mods folder. `BriansMarina.dll` and the `BriansMarina` folder need to sit side by side.
 3. Start the game. Pull up to the boat lift at Brian’s Marina and use the **Inspect** prompt.
+
+### Using VISE?
+
+**VISE 0.7.1 or newer:** there’s nothing extra to copy. The phone icon is in the `BriansMarina` folder, so keep that folder next to `BriansMarina.dll`. You can ignore the ZIP’s `scripts` folder.
+
+**VISE older than 0.7.1:** update VISE, or copy `nmvi_app_personal_vessel.png` from the ZIP’s `scripts` folder into VISE’s `scripts` folder. That’s the one next to `vise_core.dll`:
+
+- **Vodka:** `scripts`, next to `vodka.exe`
+- **larp-more-better and LarpCity:** `bin\scripts`, not the `scripts` folder next to `bin`
+
+**No VISE?** You don’t need the `scripts` folder at all.
 
 ## Updating from an older version?
 
-**From 1.2 or 1.2.2:** close the game and replace `BriansMarina.dll`. Your boats stay.
+**From 1.2, 1.2.2 or 1.2.3:** close the game and replace `BriansMarina.dll`. Your boats stay.
 
 **From 1.0.4 or older:** Back up `%LOCALAPPDATA%\PersonalVessel` first. If you used the old installer, run its `Undo-Marina.cmd`. If you installed by hand, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the Vodka folder. If the old NMVI setup is still active, use a clean Vodka folder for this version.
 
-If you already use VISE for the phone menu, copy the sailboat icon from the ZIP’s `scripts` folder into Vodka’s `scripts` folder. Back up any copy it replaces so you can put it back when uninstalling.
-
 ## Uninstall
 
-Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from your mods folder. Leave `%LOCALAPPDATA%\PersonalVessel` in place to keep your boats.
+Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from your mods folder. If you copied the phone icon into VISE’s `scripts` folder, remove it too. Leave `%LOCALAPPDATA%\PersonalVessel` in place to keep your boats.
 
 ## What’s new
 
-- Fixed the marina's map icon, shop and phone app not appearing on larp-more-better.
-- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2, together with my other mods.
+- Compatibility fixes with my other mods and VISE.
+- Fixed the marina's phone app missing on larp-more-better and LarpCity when VISE is installed.
+- With VISE 0.7.1 or newer, you no longer need to copy the phone icon into a `scripts` folder.
+- Fixed Gloves or Stash Bags going missing from the wardrobe when the marina is installed.
+- Fixed the marina sometimes not starting when Gloves or Stash Bags start first.
+- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2, together with Glove Compartment 2.0.2 and Too Much Baggage 2.0.2, ViceHook 0.31.0 and VISE 0.9.8.
 - Known issue: Homestead's icon can disappear while Marina is highlighted. It returns when Homestead is highlighted.
 
 ## Use the marina

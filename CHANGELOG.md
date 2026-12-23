@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.4
+
+- Compatibility fixes with my other mods and VISE.
+- Fixed the marina's phone app missing on larp-more-better and LarpCity when VISE is installed.
+- With VISE 0.7.1 or newer, you no longer need to copy the phone icon into a `scripts` folder.
+- Fixed Gloves or Stash Bags going missing from the wardrobe when the marina is installed.
+- Fixed the marina sometimes not starting when Gloves or Stash Bags start first.
+- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2, together with Glove Compartment 2.0.2 and Too Much Baggage 2.0.2, ViceHook 0.31.0 and VISE 0.9.8.
+- To update from 1.2, 1.2.2 or 1.2.3, close the game and replace `BriansMarina.dll`. Your boats stay. If you use Glove Compartment or Too Much Baggage, update them to 2.0.2 too.
+
 ## 1.2.3
 
 - Fixed the marina's map icon, shop and phone app not appearing on larp-more-better.
