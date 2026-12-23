@@ -1,6 +1,6 @@
 # Brian's Boatworks & Marina 1.2.3
 
-[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh)
+[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
 Make Brian’s Marina your boat shop. Register, repair, paint, customize or sell your boats at the dock. Store them and call them back from your phone.
 
@@ -51,11 +51,11 @@ In the paint picker, use Up/Down to pick which part of the boat to paint and Lef
 
 ## Getting help
 
-For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/H2VmPuv2kh) or [Fluxer](https://fluxer.gg/Z0qk4uIE) and start a post in **#feedback**. Use one post per bug or idea.
+For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/uFNfZY4MCX) or [Fluxer](https://fluxer.gg/YsZkVK3l) and start a post in **#feedback**. Use one post per bug or idea.
 
 ## Source code
 
-The source isn't public. If you're a modder and want to use something from this mod, ask me on Discord (https://discord.gg/H2VmPuv2kh). I'm usually happy to help if you credit and link the mod.
+The source isn't public. If you're a modder and want to use something from this mod, ask me on Discord (https://discord.gg/uFNfZY4MCX). I'm usually happy to help if you credit and link the mod.
 
 ## Credits
 
