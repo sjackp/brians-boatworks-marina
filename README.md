@@ -14,6 +14,7 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
    - **larp-more-better and LarpCity:** open the `mods` folder next to the `bin` folder.
 2. Unzip the download. Copy everything inside the ZIP’s `mods` folder into your mods folder. `BriansMarina.dll` and the `BriansMarina` folder need to sit side by side.
 3. Start the game. Pull up to the boat lift at Brian’s Marina and use the **Inspect** prompt.
+4. Register your first boat at the lift. **The Brian's Marina phone app stays blank until you have a registered boat.**
 
 ### Using VISE?
 
@@ -51,7 +52,7 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 - **Shop:** Stop at the boat lift in free roam, stay at the helm, and put your phone away. Press **Inspect**.
 - **Register or customize:** Use **Services** to register, repair, respray or change the livery. Other tabs show options for your boat. You can register up to five boats.
 - **Sell:** Choose **Sell** in **Services** or pick a boat under **Stored Vehicles**. Check the price, then press Select again within eight seconds to confirm.
-- **Request a boat:** Stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
+- **Request a boat:** Register a boat first, or the phone app will be blank. Then stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
 - **Store a boat:** Stop the boat and get out. Open the app, select the boat and choose **Return to Storage**.
 
 | In the shop | Xbox | PlayStation | Keyboard |
