@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.5
+
+- Fixed the game crashing or freezing when you requested a boat while another boat of the same model was nearby.
+- Fixed the "Sell for" banner staying on screen after you sold a boat or canceled the sale.
+- The phone app now shows a "No boats yet" message when you haven't registered a boat. It used to be blank.
+- The marina's icon on the big map now says "Brian's Marina" instead of "Safehouse".
+- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2.
+- To update from 1.2 or newer, close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
+
 ## 1.2.4
 
 - Compatibility fixes with my other mods and VISE.
@@ -47,7 +56,7 @@ Adds Q/Tab navigation for shop tabs and paint color groups, Shift+Tab for previo
 
 ## 1.0.1
 
-Copy the release ZIP into Vodka and launch normally. Marina uses NMVI to generate its shop and phone screens at startup. The ZIP ships without generated Rockstar UI assets.
+Copy the release ZIP into Vodka and launch normally. Marina uses NMVI to generate its shop and phone screens at startup. The ZIP ships without generated copies of the game's UI assets.
 
 The duplicate registration warning and fallback notifications use the Brian's Marina name. Existing fleet and customization data use the same storage paths.
 

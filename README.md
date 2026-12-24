@@ -1,4 +1,4 @@
-# Brian's Boatworks & Marina 1.2.4
+# Brian's Boatworks & Marina 1.2.5
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
@@ -14,7 +14,7 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
    - **larp-more-better and LarpCity:** open the `mods` folder next to the `bin` folder.
 2. Unzip the download. Copy everything inside the ZIP’s `mods` folder into your mods folder. `BriansMarina.dll` and the `BriansMarina` folder need to sit side by side.
 3. Start the game. Pull up to the boat lift at Brian’s Marina and use the **Inspect** prompt.
-4. Register your first boat at the lift. **The Brian's Marina phone app stays blank until you have a registered boat.**
+4. Register your first boat at the lift. The Brian's Marina phone app lists your registered boats.
 
 ### Using VISE?
 
@@ -29,7 +29,7 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 ## Updating from an older version?
 
-**From 1.2, 1.2.2 or 1.2.3:** close the game and replace `BriansMarina.dll`. Your boats stay.
+**From 1.2 or newer:** close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
 
 **From 1.0.4 or older:** Back up `%LOCALAPPDATA%\PersonalVessel` first. If you used the old installer, run its `Undo-Marina.cmd`. If you installed by hand, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the Vodka folder. If the old NMVI setup is still active, use a clean Vodka folder for this version.
 
@@ -39,12 +39,11 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 
 ## What’s new
 
-- Compatibility fixes with my other mods and VISE.
-- Fixed the marina's phone app missing on larp-more-better and LarpCity when VISE is installed.
-- With VISE 0.7.1 or newer, you no longer need to copy the phone icon into a `scripts` folder.
-- Fixed Gloves or Stash Bags going missing from the wardrobe when the marina is installed.
-- Fixed the marina sometimes not starting when Gloves or Stash Bags start first.
-- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2, together with Glove Compartment 2.0.2 and Too Much Baggage 2.0.2, ViceHook 0.31.0 and VISE 0.9.8.
+- Fixed the game crashing or freezing when you requested a boat while another boat of the same model was nearby.
+- Fixed the "Sell for" banner staying on screen after you sold a boat or canceled the sale.
+- The phone app now shows a "No boats yet" message when you haven't registered a boat. It used to be blank.
+- The marina's icon on the big map now says "Brian's Marina" instead of "Safehouse".
+- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2.
 - Known issue: Homestead's icon can disappear while Marina is highlighted. It returns when Homestead is highlighted.
 
 ## Use the marina
@@ -52,7 +51,7 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 - **Shop:** Stop at the boat lift in free roam, stay at the helm, and put your phone away. Press **Inspect**.
 - **Register or customize:** Use **Services** to register, repair, respray or change the livery. Other tabs show options for your boat. You can register up to five boats.
 - **Sell:** Choose **Sell** in **Services** or pick a boat under **Stored Vehicles**. Check the price, then press Select again within eight seconds to confirm.
-- **Request a boat:** Register a boat first, or the phone app will be blank. Then stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
+- **Request a boat:** Register a boat first. Then stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
 - **Store a boat:** Stop the boat and get out. Open the app, select the boat and choose **Return to Storage**.
 
 | In the shop | Xbox | PlayStation | Keyboard |
@@ -75,4 +74,4 @@ The source isn't public. If you're a modder and want to use something from this 
 
 ## Credits
 
-Includes adapted VISE, ViceHook, NMVI and MinHook code. VISE is by letilav0 and ViceHook is by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. See `licenses/`. This is an independent mod with no affiliation with Rockstar Games.
+Includes adapted VISE, ViceHook, NMVI and MinHook code. VISE is by letilav0 and ViceHook is by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. See `licenses/`. This is an independent mod with no affiliation with the makers of GTA VI.
