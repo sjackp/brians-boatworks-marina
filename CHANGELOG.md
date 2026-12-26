@@ -1,5 +1,69 @@
 # Changelog
 
+## 2.0
+
+**Living on your boat**
+
+- Sleep on the Rhode, Torlan, Sea Enchantress, Dibnah, Yakuruna and Shasa. You wake up rested, and you can use your phone in bed.
+- Jason and Lucia can share the bed on the Rhode and the Torlan.
+- Loadout: get your guns from your own boat, at the game's own Loadout prompt. Works on 20 boats.
+- Stash bags: stow and take bags on the same 20 boats, at the game's own Storage prompt.
+- Room for ten bags on the Marquis, Nepa, Torlan, Sea Enchantress, Dibnah, Yakuruna and Shasa. The other boats hold four.
+- Bags stay in the boat when it's put away, when you load a save and when you restart the game.
+- A boat with bags in it gets the game's own bag badge on the map.
+- Take your bags out before you sell or unregister a boat. The shop reminds you.
+- The game now counts your registered boats as yours.
+
+**Docks**
+
+- Your registered boats now lie in the water at Brian's Marina.
+- Stop your boat at a dock and get out, and it's stored right there. It's still there after a restart.
+- Two new shops with docks: Brian's Boat Service and Perfecto Boatyard.
+
+**Performance**
+
+- New Performance tab: Engine, ECU Tune, Turbo, Fuel System, Exhaust, Propeller and Hull Coating.
+- The boat card shows Speed, Acceleration, Hull and Fuel, and what each upgrade changes.
+- Go back to Stock at any time.
+
+**Paint and looks**
+
+- All 250 of the game's paint colors, up from 61. Seats, floor and trim get them too.
+- 15 paint finishes, including matte, satin, brushed metal, chrome and glitter.
+- Respray now names the part you're painting.
+- Pick the name on your boat's hull from 184 of the game's own boat names.
+- Pick the home port on the six boats that show one.
+- Underwater lights and stickers on the boats that have them.
+- Every livery can be picked, with its real name.
+
+**Map and phone**
+
+- Stored boats show on the map and minimap. Your boat icons are always blue.
+- The shops have their own colored icons.
+- Set Destination in the app marks the way to a boat.
+- The app shows which dock each boat is at.
+- The Request button shows a boat instead of a car.
+- New phone app icon.
+
+**Repairs and recovery**
+
+- Repairing a boat also fills its tank.
+- A wrecked or beached boat can be recovered from the app for 10% of its price. You see the price before you pay.
+
+**Fixes**
+
+- L1 and R1 should now change shop tabs on a DualSense over Bluetooth.
+- The Inspect prompt no longer needs a tap before it shows.
+- Notifications are shorter.
+
+**Updating**
+
+- From 1.2 or newer, close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
+
+**Credits**
+
+- Remembering stash bags uses code adapted from BikeStash by matstar862, with parts from Kerosene Stash Bag by Maxello1. Trunk sizes come from Real Garages VI by korpsicle. All are under the MIT license. See `licenses/`.
+
 ## 1.2.5
 
 - Fixed the game crashing or freezing when you requested a boat while another boat of the same model was nearby.

@@ -1,8 +1,8 @@
-# Brian's Boatworks & Marina 1.2.5
+# Brian's Boatworks & Marina 2.0
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
-Make Brian’s Marina your boat shop. Register, repair, paint, customize or sell your boats at the dock. Store them and call them back from your phone.
+Own your boats and live on them. Sleep on board, keep your guns and stash bags there, and dock at three marinas. Register, repair, upgrade, paint, customize or sell your boats at the shop, and call them from your phone.
 
 Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
@@ -39,20 +39,26 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 
 ## What’s new
 
-- Fixed the game crashing or freezing when you requested a boat while another boat of the same model was nearby.
-- Fixed the "Sell for" banner staying on screen after you sold a boat or canceled the sale.
-- The phone app now shows a "No boats yet" message when you haven't registered a boat. It used to be blank.
-- The marina's icon on the big map now says "Brian's Marina" instead of "Safehouse".
-- Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2.
+- Sleep on six boats, with a rested wake-up and your phone in bed. Jason and Lucia can share the bed on the Rhode and the Torlan.
+- Get your guns from the Loadout on 20 boats.
+- Keep stash bags on the same 20 boats. They stay there after a restart.
+- Your boats lie docked in the water. There are two new shops with docks: Brian's Boat Service and Perfecto Boatyard.
+- Upgrade engine, turbo, propeller and more in the new Performance tab.
+- 250 paint colors and 15 finishes.
+- Read the [full changelog](CHANGELOG.md).
 - Known issue: Homestead's icon can disappear while Marina is highlighted. It returns when Homestead is highlighted.
 
 ## Use the marina
 
-- **Shop:** Stop at the boat lift in free roam, stay at the helm, and put your phone away. Press **Inspect**.
-- **Register or customize:** Use **Services** to register, repair, respray or change the livery. Other tabs show options for your boat. You can register up to five boats.
+- **Shops:** Brian’s Marina, Brian’s Boat Service and Perfecto Boatyard are marked on the map. Stop at the boat lift or one of the other shops in free roam, stay at the helm, and put your phone away. Press **Inspect**.
+- **Register or customize:** Use **Services** to register, repair, respray or change the livery. Repairing also fills the tank. Use **Performance** for upgrades. Other tabs show options for your boat. You can register up to five boats.
 - **Sell:** Choose **Sell** in **Services** or pick a boat under **Stored Vehicles**. Check the price, then press Select again within eight seconds to confirm.
+- **Sleep:** Go to the bed on your Rhode, Torlan, Sea Enchantress, Dibnah, Yakuruna or Shasa and use the prompt.
+- **Loadout and stash bags:** Stand by the **Loadout** and **Storage** prompts on your boat. Work boats, kayaks and jet skis don't have them. Take your bags out before you sell or unregister a boat.
+- **Dock a boat:** Stop at a dock near any of the three shops and get out. The boat is stored right there.
 - **Request a boat:** Register a boat first. Then stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
 - **Store a boat:** Stop the boat and get out. Open the app, select the boat and choose **Return to Storage**.
+- **Recover a wrecked boat:** Select it in the app and pay for the repair. It costs 10% of the boat’s price.
 
 | In the shop | Xbox | PlayStation | Keyboard |
 | --- | --- | --- | --- |
@@ -62,7 +68,7 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 | Cancel a change | B | Circle | Esc or Backspace |
 | Leave the shop | Hold B for 3 seconds | Hold Circle for 3 seconds | Hold Backspace for 3 seconds |
 
-In the paint picker, use Up/Down to pick which part of the boat to paint and Left/Right to pick a color. Use Up/Down for liveries.
+In the paint picker, first choose which part of the boat to paint. Then use Left/Right for the color and Up/Down for the finish. Use Up/Down for liveries.
 
 ## Getting help
 
@@ -74,4 +80,4 @@ The source isn't public. If you're a modder and want to use something from this 
 
 ## Credits
 
-Includes adapted VISE, ViceHook, NMVI and MinHook code. VISE is by letilav0 and ViceHook is by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. See `licenses/`. This is an independent mod with no affiliation with the makers of GTA VI.
+Includes adapted VISE, ViceHook, NMVI and MinHook code. VISE is by letilav0 and ViceHook is by Ethan Aldrich. Native declarations are based on the ScriptHook VI NativeDB. The BuckMe wallet integration adapts work by ACDevkit and the Kerosene contributors. Remembering stash bags uses code adapted from BikeStash by matstar862, with parts from Kerosene Stash Bag by Maxello1. Trunk sizes come from Real Garages VI by korpsicle. See `licenses/`. This is an independent mod with no affiliation with the makers of GTA VI.
