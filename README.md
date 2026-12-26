@@ -4,6 +4,10 @@
 
 Own your boats and live on them. Sleep on board, keep your guns and stash bags there, and dock at three marinas. Register, repair, upgrade, paint, customize or sell your boats at the shop, and call them from your phone.
 
+<!-- photos -->
+![Jason on his phone and Lucia asleep on their boat at sunset](images/cover.jpg)
+<!-- /photos -->
+
 Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 
@@ -47,6 +51,20 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 - 250 paint colors and 15 finishes.
 - Read the [full changelog](CHANGELOG.md).
 - Known issue: Homestead's icon can disappear while Marina is highlighted. It returns when Homestead is highlighted.
+
+<!-- photos -->
+| Live on board | Boats on your phone |
+| --- | --- |
+| ![Jason and Lucia on the Torlan](images/torlan.jpg) | ![The boat app on the phone](images/phone-app.jpg) |
+
+| Services | Performance |
+| --- | --- |
+| ![The Services tab in the shop](images/services.jpg) | ![The Performance tab in the shop](images/performance.jpg) |
+
+| Underwater lights | Boat names |
+| --- | --- |
+| ![A Torlan with green underwater lights](images/underwater-lights.jpg) | ![Picking a name for the hull](images/boat-names.jpg) |
+<!-- /photos -->
 
 ## Use the marina
 
