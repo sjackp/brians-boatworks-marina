@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1
+
+**Fixes**
+
+- Fixed Marina not loading when VISE or another mod starts before it.
+- Fixed the phone app and boat shop missing when Marina starts later than usual.
+
+**Updating**
+
+- Close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
+
 ## 2.0
 
 **Living on your boat**

@@ -1,4 +1,4 @@
-# Brian's Boatworks & Marina 2.0
+# Brian's Boatworks & Marina 2.0.1
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
@@ -43,6 +43,7 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 
 ## What’s new
 
+- 2.0.1: Marina now loads when VISE or another mod starts before it.
 - Sleep on six boats, with a rested wake-up and your phone in bed. Jason and Lucia can share the bed on the Rhode and the Torlan.
 - Get your guns from the Loadout on 20 boats.
 - Keep stash bags on the same 20 boats. They stay there after a restart.
