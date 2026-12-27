@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.2
+
+**Fixes**
+
+- Fixed Marina not starting on larp-more-better 0.9.
+- The Inspect and Pay prompts now stay up when a small boat rocks on the waves.
+- If a delivery can't be confirmed, the boat stays in your list and you can't be charged for it twice.
+- Returning a boat to storage now waits until the game has let go of it. This should stop a crash.
+- Boat gear is checked again at the end of a delivery and put back if it's missing.
+
+**Good to know**
+
+- If you're at the helm by the hoist and don't see Inspect, press right on the D-pad or the right arrow key once.
+
+**Updating**
+
+- Close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
+
 ## 2.0.1
 
 **Fixes**
