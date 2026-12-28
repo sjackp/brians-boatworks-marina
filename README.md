@@ -2,6 +2,8 @@
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
+On Linux with PengVIn? Get the PengVIn build from the [Releases page](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1).
+
 Own your boats and live on them. Sleep on board, keep your guns and stash bags there, and dock at three marinas. Register, repair, upgrade, paint, customize or sell your boats at the shop, and call them from your phone.
 
 <!-- photos -->
