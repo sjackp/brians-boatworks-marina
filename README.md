@@ -1,8 +1,18 @@
-# Brian's Boatworks & Marina 2.0.2
+# Brian's Boatworks & Marina 2.1.0
+
+## How to open the shop
+
+**Double-tap Right to Inspect.** Stop at the boat lift at Brian's Marina, Brian's Boat Service or Perfecto Boatyard. Stay at the helm in free roam and put your phone away. When **Inspect** appears, press and release twice.
+
+| Controller | Keyboard |
+| --- | --- |
+| **D-pad Right twice** | **Right Arrow twice** |
+
+Inside the shop, use **A / Cross / Enter** to confirm. The double-tap opens the shop and costs nothing.
 
 [**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
-On Linux with PengVIn? Get the PengVIn build from the [Releases page](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1).
+**Linux players** can download [Brian's Boatworks & Marina 2.0.1 for PengVIn](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1).
 
 Own your boats and live on them. Sleep on board, keep your guns and stash bags there, and dock at three marinas. Register, repair, upgrade, paint, customize or sell your boats at the shop, and call them from your phone.
 
@@ -13,13 +23,47 @@ Own your boats and live on them. Sleep on board, keep your guns and stash bags t
 Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 
+## What's new in 2.1 for Windows
+
+Driving a registered boat should no longer cause short freezes. Marina now saves the position once in the background after the boat stops. If you quit while driving, the last saved position may be behind you.
+
+**Check the price as you browse.** The shop shows the base rate on a category and the price of the selected option inside it. On a $45,000 Rhode with the default settings, stickers cost $113, standard paint costs $900 and the fourth engine upgrade costs $11,250. Colors in the same finish can share a price.
+
+- Set individual registration prices for all **46 boats and variants**. Selling pays 45% of the current registration price, rounded down.
+- Choose rates for paint finishes, interior colors, liveries, lettering, lights, stickers, roofs, layouts and deck items. The roof price is for the next roof in the cycle.
+- Set separate prices for **18 upgrade levels** across the engine, ECU, turbo, fuel system, exhaust, propeller and hull coating. Each level has its own full purchase price.
+- Preview for free. **Owned** means currently fitted. Keeping it, removing an item or choosing Stock is free. Buying a previous upgrade again can cost money.
+- Check service fees before you confirm. A wreck recovery includes delivery, so you pay once. A failed save after a payment may leave the charge in place. Back up your records before updating.
+
+### Choose a pricing mode
+
+| Mode | Registration | Shop and phone services |
+| --- | --- | --- |
+| **Immersive** (included INI) | Your boat prices | Configurable upgrades. Repair 5%, wreck recovery 10%, recall 1%, storage free by default. |
+| **Classic** | Your boat prices | Wreck recovery 10%. Other services and customization are free. |
+| **Free** | Free | All services and upgrades are free. Selling pays $0. |
+
+Change `Mode` in `[Pricing]` and restart. With no settings file, the Windows build falls back to Classic. Use `PriceMultiplier=0.75` for a 25% discount on boats and fixed fees. Percentage fees use the adjusted boat value once and round up to whole dollars.
+
+In Immersive, enter a percentage like `0.25%`, a flat amount like `250`, or `Free`. Leave the rest alone. To change just one boat, add a line under the existing `[Overrides]` heading. For example, `Azure.Engine.Level4=15000` changes only that upgrade. `Airboat09.Stickers=Free` makes stickers free on that boat. The included **Marina-Pricing-Guide.txt** explains option IDs and includes a prompt for anyone who prefers to edit the INI with an AI assistant.
+
+### Change the Inspect button
+
+Under `[Controls]`, leave `InspectButton=Default` for the double-tap above. You can try `A`, `B`, `X` or `Y` if the game maps that context action. `InspectKey=F6` adds a separate keyboard shortcut while Inspect is available. Use `None` to turn it off. These settings leave purchase confirmation unchanged.
+
+### Windows drive fix
+
+The shop and phone can now load when the game is installed on a drive letter the game reserves internally, including D:, G: and T:. Marina copies the menu files to local app data on those drives. Keep the INI beside the DLL. Startup handling also changed to improve compatibility with other native mods.
+
 ## Install
+
+**Windows** uses `Brians-Boatworks-and-Marina-v2.1.0.zip`.
 
 1. Close the game and open your mods folder:
    - **Vodka:** turn on **Native mods**, then click **Open folder** next to **Mods folder**.
    - **larp-more-better and LarpCity:** open the `mods` folder next to the `bin` folder.
 2. Unzip the download. Copy everything inside the ZIP’s `mods` folder into your mods folder. `BriansMarina.dll` and the `BriansMarina` folder need to sit side by side.
-3. Start the game. Pull up to the boat lift at Brian’s Marina and use the **Inspect** prompt.
+3. Start the game. Pull up to the boat lift at Brian’s Marina and **double-tap D-pad Right or Right Arrow** when Inspect appears.
 4. Register your first boat at the lift. The Brian's Marina phone app lists your registered boats.
 
 ### Using VISE?
@@ -35,15 +79,17 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 ## Updating from an older version?
 
+**Before updating**, back up `%LOCALAPPDATA%\PersonalVessel` and any existing `BriansMarina.ini`. Install the new DLL and matching menu folder together. Copy the new INI beside the DLL and bring over your preferred prices. The old single Customization fee is now split into categories.
+
 **From 1.2 or newer:** close the game and replace both `BriansMarina.dll` and the `BriansMarina` folder. Your boats stay.
 
 **From 1.0.4 or older:** Back up `%LOCALAPPDATA%\PersonalVessel` first. If you used the old installer, run its `Undo-Marina.cmd`. If you installed by hand, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the Vodka folder. If the old NMVI setup is still active, use a clean Vodka folder for this version.
 
 ## Uninstall
 
-Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from your mods folder. If you copied the phone icon into VISE’s `scripts` folder, remove it too. Leave `%LOCALAPPDATA%\PersonalVessel` in place to keep your boats.
+Close the game. Remove `BriansMarina.dll`, `BriansMarina.ini`, `Marina-Pricing-Guide.txt` and the `BriansMarina` folder from your mods folder. If you copied the phone icon into VISE’s `scripts` folder, remove it too. Leave `%LOCALAPPDATA%\PersonalVessel` in place to keep your boats.
 
-## What’s new
+## Earlier updates
 
 - 2.0.2: Marina now starts on larp-more-better 0.9.
 - 2.0.1: Marina now loads when VISE or another mod starts before it.
@@ -72,7 +118,7 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 
 ## Use the marina
 
-- **Shops:** Brian’s Marina, Brian’s Boat Service and Perfecto Boatyard are marked on the map. Stop at the boat lift or one of the other shops in free roam, stay at the helm, and put your phone away. Press **Inspect**.
+- **Shops:** Brian’s Marina, Brian’s Boat Service and Perfecto Boatyard are marked on the map. Stop at the boat lift or one of the other shops in free roam, stay at the helm, and put your phone away. **Double-tap D-pad Right or Right Arrow to Inspect.**
 - **Register or customize:** Use **Services** to register, repair, respray or change the livery. Repairing also fills the tank. Use **Performance** for upgrades. Other tabs show options for your boat. You can register up to five boats.
 - **Sell:** Choose **Sell** in **Services** or pick a boat under **Stored Vehicles**. Check the price, then press Select again within eight seconds to confirm.
 - **Sleep:** Go to the bed on your Rhode, Torlan, Sea Enchantress, Dibnah, Yakuruna or Shasa and use the prompt.
@@ -80,10 +126,11 @@ Close the game. Remove `BriansMarina.dll` and the `BriansMarina` folder from you
 - **Dock a boat:** Stop at a dock near any of the three shops and get out. The boat is stored right there.
 - **Request a boat:** Register a boat first. Then stand near clear water, open the **Brian’s Marina** app on your phone, choose a boat and select **Request**.
 - **Store a boat:** Stop the boat and get out. Open the app, select the boat and choose **Return to Storage**.
-- **Recover a wrecked boat:** Select it in the app and pay for the repair. It costs 10% of the boat’s price.
+- **Recover a wrecked boat:** Select it in the app and pay for the repair. Check the price on the phone. Recovery includes delivery.
 
 | In the shop | Xbox | PlayStation | Keyboard |
 | --- | --- | --- | --- |
+| **Open Inspect at the lift** | **Right twice** | **Right twice** | **Right Arrow twice** |
 | Move between options | D-pad | D-pad | Arrow keys |
 | Change tabs or paint groups | LB / RB | L1 / R1 | Q / Tab or Page Up / Page Down |
 | Select or keep a change | A | Cross | Enter |

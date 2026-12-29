@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0
+
+- **Double-tap D-pad Right or Right Arrow to Inspect** at the lift. Choose a different context button or add a keyboard shortcut in the INI.
+- Added Immersive, Classic and Free modes, 46 boat prices, fractional percentages, flat fees, a global multiplier and per-boat overrides.
+- Added live quotes, an Owned label, separate appearance and equipment fees, and 18 upgrade prices across seven systems. Browsing, removal and stock options are free.
+- Added separate repair, wreck recovery, recall and storage fees. Recovery includes delivery.
+- Added a configuration guide with an optional AI editing prompt.
+- Driving a registered boat should no longer cause short freezes. Its position is now saved when the boat stops, not while you drive.
+- Windows now handles reserved drive letters and improves startup compatibility with other native mods.
+
+**Linux:** The current download is [Marina 2.0.1 for PengVIn](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1). Please use this link instead of the one inside the Windows ZIP.
+
 ## 2.0.2
 
 **Fixes**
