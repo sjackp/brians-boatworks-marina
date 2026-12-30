@@ -9,8 +9,7 @@
 - Added a configuration guide with an optional AI editing prompt.
 - Driving a registered boat should no longer cause short freezes. Its position is now saved when the boat stops, not while you drive.
 - Windows now handles reserved drive letters and improves startup compatibility with other native mods.
-
-**Linux:** The current download is [Marina 2.0.1 for PengVIn](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1). Please use this link instead of the one inside the Windows ZIP.
+- [Linux 2.1.0 for PengVIn](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.1.0) adds eight launcher settings and a persistent INI for boat prices and overrides.
 
 ## 2.0.2
 

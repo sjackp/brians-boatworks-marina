@@ -10,9 +10,7 @@
 
 Inside the shop, use **A / Cross / Enter** to confirm. The double-tap opens the shop and costs nothing.
 
-[**Download**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
-
-**Linux players** can download [Brian's Boatworks & Marina 2.0.1 for PengVIn](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.0.1).
+[**Windows 2.1.0**](https://github.com/sjackp/brians-boatworks-marina/releases/latest) · [**Linux 2.1.0 for PengVIn**](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.1.0) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX)
 
 Own your boats and live on them. Sleep on board, keep your guns and stash bags there, and dock at three marinas. Register, repair, upgrade, paint, customize or sell your boats at the shop, and call them from your phone.
 
@@ -23,9 +21,9 @@ Own your boats and live on them. Sleep on board, keep your guns and stash bags t
 Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook, VISE or NMVI needed.
 
 
-## What's new in 2.1 for Windows
+## What's new in 2.1
 
-Driving a registered boat should no longer cause short freezes. Marina now saves the position once in the background after the boat stops. If you quit while driving, the last saved position may be behind you.
+Driving a registered boat should no longer cause short freezes. Marina now saves the position once in the background after the boat stops. On Windows, if you quit while driving, the last saved position may be behind you.
 
 **Check the price as you browse.** The shop shows the base rate on a category and the price of the selected option inside it. On a $45,000 Rhode with the default settings, stickers cost $113, standard paint costs $900 and the fourth engine upgrade costs $11,250. Colors in the same finish can share a price.
 
@@ -57,6 +55,19 @@ The shop and phone can now load when the game is installed on a drive letter the
 
 ## Install
 
+### Linux with PengVIn
+
+Use **PengVIn 0.3.1 or later** on x86-64 Linux with game build **1.0.2.1**. VISE is optional.
+
+1. Close the game and back up your Marina data folder. Download [the Linux ZIP](https://github.com/sjackp/brians-boatworks-marina/releases/tag/pengvin-v2.1.0).
+2. Extract the `BriansMarina` folder into `~/.local/share/PengVIn/mods/`. Keep the folder name unchanged and enable the mod in PengVIn. If you use **Mods → Browse**, check the version before updating. The catalog updates separately from GitHub.
+3. In Marina's settings, choose a pricing mode, price multiplier, Inspect button, keyboard shortcut and fees for repair, recovery, recall and storage. Restart the game to apply changes.
+4. Choose **Use INI** for any setting you want the file to control. Marina creates `BriansMarina.ini` on first launch in `~/.local/share/PengVIn/mods/.pengvin/data/BriansMarina/`. Edit that copy for boat prices and individual overrides.
+
+The ZIP's testing note predates two successful live Linux runs with Immersive and Free selected through PengVIn. Both runs included VISE, Kerosene and Brutal Overkill.
+
+### Windows
+
 **Windows** uses `Brians-Boatworks-and-Marina-v2.1.0.zip`.
 
 1. Close the game and open your mods folder:
@@ -77,7 +88,7 @@ The shop and phone can now load when the game is installed on a drive letter the
 
 **No VISE?** You don’t need the `scripts` folder at all.
 
-## Updating from an older version?
+## Updating on Windows
 
 **Before updating**, back up `%LOCALAPPDATA%\PersonalVessel` and any existing `BriansMarina.ini`. Install the new DLL and matching menu folder together. Copy the new INI beside the DLL and bring over your preferred prices. The old single Customization fee is now split into categories.
 
@@ -85,7 +96,7 @@ The shop and phone can now load when the game is installed on a drive letter the
 
 **From 1.0.4 or older:** Back up `%LOCALAPPDATA%\PersonalVessel` first. If you used the old installer, run its `Undo-Marina.cmd`. If you installed by hand, move `mods/brianmarina.asi` and `NativeUIVI-probe/stream/clients/marina` out of the Vodka folder. If the old NMVI setup is still active, use a clean Vodka folder for this version.
 
-## Uninstall
+## Uninstall on Windows
 
 Close the game. Remove `BriansMarina.dll`, `BriansMarina.ini`, `Marina-Pricing-Guide.txt` and the `BriansMarina` folder from your mods folder. If you copied the phone icon into VISE’s `scripts` folder, remove it too. Leave `%LOCALAPPDATA%\PersonalVessel` in place to keep your boats.
 
